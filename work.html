@@ -18,343 +18,697 @@
 <meta name="description" content="Portfolio of banners, carousel posts, AI-generated content, real video edits and SEO work by Ganesh Varma." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-<div class="ambient">
-  <span class="b1"></span>
-  <span class="b2"></span>
-  <span class="b3"></span>
-</div>
-
-<nav class="nav">
+<nav class="nav" aria-label="Primary">
   <div class="wrap">
     <a href="index.html" class="nav-mark">G1<span>.</span>Growth</a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="work.html">Work</a></li>
+      <li><a href="work.html" class="active" aria-current="page">Work</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="skills.html">Skills</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
-    <a href="contact.html" class="nav-cta">Let's talk</a>
+    <div class="nav-actions">
+      <a href="contact.html" class="nav-cta">Let's talk</a>
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </div>
 </nav>
 
-<header class="page-header wrap">
-  <div class="section-kicker">Portfolio</div>
-  <h1>Everything I've built, across formats.</h1>
-  <p>Banners, carousel posts, AI-generated content, real video edits and SEO work — filter by category below. Tap any carousel or AI image card to browse the full set.</p>
-</header>
+<div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+  <ul class="mobile-menu-links">
+    <li><a href="index.html">Home <span>01</span></a></li>
+    <li><a href="work.html" class="active" aria-current="page">Work <span>02</span></a></li>
+    <li><a href="about.html">About <span>03</span></a></li>
+    <li><a href="skills.html">Skills <span>04</span></a></li>
+    <li><a href="contact.html">Contact <span>05</span></a></li>
+  </ul>
+  <a href="contact.html" class="btn-primary mobile-menu-cta">Let's talk</a>
+</div>
 
-<section class="wrap">
-  <div class="filter-tabs">
-    <button class="filter-tab active" data-filter="all">All</button>
-    <button class="filter-tab" data-filter="banners">Banners &amp; Graphics</button>
-    <button class="filter-tab" data-filter="carousel">Carousel Posts</button>
-    <button class="filter-tab" data-filter="ai-image">AI Image</button>
-    <button class="filter-tab" data-filter="ai-video">AI Video</button>
-    <button class="filter-tab" data-filter="video">Video Editing</button>
-    <button class="filter-tab" data-filter="seo">SEO &amp; Shopify</button>
-    <button class="filter-tab" data-filter="ads">Ads</button>
-  </div>
+<main>
+  <header class="band-light page-header">
+    <div class="wrap">
+      <span class="section-kicker">Portfolio</span>
+      <h1>Everything I've built, <em>across formats.</em></h1>
+      <p>Banners, carousel posts, AI-generated content, real video edits and SEO work — filter by category below. Tap any carousel or AI image card to browse the full set.</p>
+    </div>
+  </header>
 
-  <div class="portfolio-grid">
+  <section class="band-light portfolio-section">
+    <div class="wrap">
+      <div class="filter-tabs" role="tablist" aria-label="Filter portfolio by category">
+        <button type="button" class="filter-tab active" data-filter="all">All</button>
+        <button type="button" class="filter-tab" data-filter="banners">Banners &amp; Graphics</button>
+        <button type="button" class="filter-tab" data-filter="carousel">Carousel Posts</button>
+        <button type="button" class="filter-tab" data-filter="ai-image">AI Image</button>
+        <button type="button" class="filter-tab" data-filter="ai-video">AI Video</button>
+        <button type="button" class="filter-tab" data-filter="video">Video Editing</button>
+        <button type="button" class="filter-tab" data-filter="seo">SEO &amp; Shopify</button>
+        <button type="button" class="filter-tab" data-filter="ads">Ads</button>
+      </div>
 
-    <!-- ===== BANNERS & GRAPHICS ===== -->
-    <div class="work-card" data-category="banners" data-lightbox="true">
-      <span class="work-tag">Banner Design</span>
-      <img src="images/Cambio period care website banner.png" alt="Cambio period care website banner" />
-      <div class="work-caption"><h4>Cambio period care website banner</h4><p>Self-designed, Canva</p></div>
-    </div>
-    <div class="work-card" data-category="banners" data-lightbox="true">
-      <span class="work-tag">Product Graphic</span>
-      <img src="images/Cambio Cramp Relief Patch design .png" alt="Cambio Cramp Relief Patch design" />
-      <div class="work-caption"><h4>Cambio Cramp Relief Patch design</h4><p>Self-designed, Canva</p></div>
-    </div>
-    <div class="work-card" data-category="banners" data-lightbox="true">
-      <span class="work-tag">Banner Design</span>
-      <img src="images/work-navratri-banner-landscape.png" alt="Navratri Sale banner — landscape" />
-      <div class="work-caption"><h4>Navratri Sale — Landscape</h4><p>Self-designed, Canva</p></div>
-    </div>
-    <div class="work-card" data-category="banners" data-lightbox="true">
-      <span class="work-tag">Banner Design</span>
-      <img src="images/work-navratri-banner.png" alt="Navratri Sale banner — portrait" />
-      <div class="work-caption"><h4>Navratri Sale — Portrait</h4><p>Self-designed, Canva</p></div>
-    </div>
-    <div class="work-card" data-category="banners" data-lightbox="true">
-      <span class="work-tag">Banner Design</span>
-      <img src="images/work-festive-grace-banner.png" alt="Festive Grace collection banner" />
-      <div class="work-caption"><h4>Festive Grace Collection</h4><p>Self-designed, Canva</p></div>
-    </div>
-    <div class="work-card" data-category="banners" data-lightbox="true">
-      <span class="work-tag">Banner Design</span>
-      <img src="images/work-festive-grace-banner-landscape.png" alt="Summer sale banner — landscape" />
-      <div class="work-caption"><h4>Summer Sale — Landscape</h4><p>Self-designed, Canva</p></div>
-    </div>
-    <div class="work-card" data-category="banners" data-lightbox="true">
-      <span class="work-tag">Product Graphic</span>
-      <img src="images/work-kurti-infographic.png" alt="Black Viscose Kurti product infographic" />
-      <div class="work-caption"><h4>Product Infographic</h4><p>Self-designed, Canva</p></div>
-    </div>
-    <div class="work-card" data-category="banners" data-lightbox="true">
-      <span class="work-tag">Banner Design</span>
-      <img src="images/work-summer-banner.png" alt="Summer sale banner — portrait" />
-      <div class="work-caption"><h4>Summer Sale — Portrait</h4><p>Self-designed, Canva</p></div>
-    </div>
-    <div class="work-card" data-category="banners" data-lightbox="true">
-      <span class="work-tag">Banner Design</span>
-      <img src="images/work-summer-banner-landscape.png" alt="Summer sale banner — landscape" />
-      <div class="work-caption"><h4>Summer Sale — Landscape</h4><p>Self-designed, Canva</p></div>
-    </div>
-    <div class="work-card" data-category="banners" data-lightbox="true">
-      <span class="work-tag">Banner Design</span>
-      <img src="images/work-summer1-banner-landscape.png" alt="Summer sale banner variant 1" />
-      <div class="work-caption"><h4>Summer Sale — Variant 1</h4><p>Self-designed, Canva</p></div>
-    </div>
-    <div class="work-card" data-category="banners" data-lightbox="true">
-      <span class="work-tag">Banner Design</span>
-      <img src="images/work-summer3-banner-landscape.png" alt="Summer sale banner variant 2" />
-      <div class="work-caption"><h4>Summer Sale — Variant 2</h4><p>Self-designed, Canva</p></div>
-    </div>
+      <div class="portfolio-grid">
 
-    <!-- ===== CAROUSEL POSTS (each card = one Instagram carousel, tap to browse all slides) ===== -->
-    <div class="work-card" data-category="carousel" data-lightbox="true"
-         data-gallery="images/co-ord-set-carousel-post-1.png,images/co-ord-set-carousel-post-2.png,images/co-ord-set-carousel-post-3.png,images/co-ord-set-carousel-post-4.png,images/co-ord-set-carousel-post-5.png,images/co-ord-set-carousel-post-6.png,images/co-ord-set-carousel-post-7.png">
-      <span class="work-tag">Carousel Post — 7 slides</span>
-      <img src="images/co-ord-set-carousel-post-1.png" alt="Co-ord set Instagram carousel post" />
-      <div class="work-caption"><h4>Co-Ord Set</h4><p>Instagram carousel, self-designed</p></div>
-    </div>
-    <div class="work-card" data-category="carousel" data-lightbox="true"
-         data-gallery="images/kurti-carousel-post-1.png,images/kurti-carousel-post-2.png,images/kurti-carousel-post-3.png,images/kurti-carousel-post-4.png,images/kurti-carousel-post-5.png,images/kurti-carousel-post-6.png">
-      <span class="work-tag">Carousel Post — 6 slides</span>
-      <img src="images/kurti-carousel-post-1.png" alt="Kurti Instagram carousel post" />
-      <div class="work-caption"><h4>Kurti</h4><p>Instagram carousel, self-designed</p></div>
-    </div>
-    <div class="work-card" data-category="carousel" data-lightbox="true"
-         data-gallery="images/kurti2-carousel-post-1.png,images/kurti2-carousel-post-2.png,images/kurti2-carousel-post-3.png">
-      <span class="work-tag">Carousel Post — 3 slides</span>
-      <img src="images/kurti2-carousel-post-1.png" alt="Kurti Instagram carousel post, second set" />
-      <div class="work-caption"><h4>Kurti — Set 2</h4><p>Instagram carousel, self-designed</p></div>
-    </div>
-    <div class="work-card" data-category="carousel" data-lightbox="true"
-         data-gallery="images/lehenga-carousel-post-1.png,images/lehenga-carousel-post-2.png,images/lehenga-carousel-post-3.png">
-      <span class="work-tag">Carousel Post — 3 slides</span>
-      <img src="images/lehenga-carousel-post-1.png" alt="Lehenga Instagram carousel post" />
-      <div class="work-caption"><h4>Lehenga</h4><p>Instagram carousel, self-designed</p></div>
-    </div>
-    <div class="work-card" data-category="carousel" data-lightbox="true"
-         data-gallery="images/location-carousel-post-1.png,images/location-carousel-post-2.png,images/location-carousel-post-3.png,images/location-carousel-post-4.png">
-      <span class="work-tag">Carousel Post — 4 slides</span>
-      <img src="images/location-carousel-post-1.png" alt="Location-themed Instagram carousel post" />
-      <div class="work-caption"><h4>Location Series</h4><p>Instagram carousel, self-designed</p></div>
-    </div>
-    <div class="work-card" data-category="carousel" data-lightbox="true"
-         data-gallery="images/premium-lehenga-1.png,images/premium-lehenga-2.png,images/premium-lehenga-3.png,images/premium-lehenga-4.png,images/premium-lehenga-5.png,images/premium-lehenga-6.png">
-      <span class="work-tag">Carousel Post — 6 slides</span>
-      <img src="images/premium-lehenga-1.png" alt="Premium lehenga collection carousel post" />
-      <div class="work-caption"><h4>Premium Lehenga Collection</h4><p>Instagram carousel, self-designed</p></div>
-    </div>
+        <!-- ===== BANNERS & GRAPHICS ===== -->
+        <article class="work-card" data-category="banners" data-lightbox="true">
+          <div class="work-media">
+            <img src="images/Cambio period care website banner.png" alt="Cambio period care website banner" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Banner Design</span>
+              <span class="work-open-hint">Preview &nearr;</span>
+            </div>
+            <h4>Cambio period care website banner</h4>
+            <p>Self-designed, Canva</p>
+          </div>
+        </article>
 
-    <!-- ===== AI IMAGE (each card = one product set, tap to browse all angles) ===== -->
-    <div class="work-card" data-category="ai-image" data-lightbox="true"
-         data-gallery="images/blue-co-ord-set-1.png,images/blue-co-ord-set-2.png,images/blue-co-ord-set-3.png,images/blue-co-ord-set-4.png">
-      <span class="work-tag">AI Image — 4</span>
-      <img src="images/blue-co-ord-set-1.png" alt="AI-generated blue co-ord set" />
-      <div class="work-caption"><h4>Blue Co-Ord Set</h4><p>AI-generated product image</p></div>
-    </div>
-    <div class="work-card" data-category="ai-image" data-lightbox="true"
-         data-gallery="images/co-ord-set-1.png,images/co-ord-set-2.png,images/co-ord-set-3.png,images/co-ord-set-4.png,images/co-ord-set-5.png">
-      <span class="work-tag">AI Image — 5</span>
-      <img src="images/co-ord-set-1.png" alt="AI-generated co-ord set" />
-      <div class="work-caption"><h4>Co-Ord Set</h4><p>AI-generated product image</p></div>
-    </div>
-    <div class="work-card" data-category="ai-image" data-lightbox="true"
-         data-gallery="images/green-lehenga-1.png,images/green-lehenga-2.png,images/green-lehenga-3.png,images/green-lehenga-4.png,images/green-lehenga-5.png,images/green-lehenga-6.png">
-      <span class="work-tag">AI Image — 6</span>
-      <img src="images/green-lehenga-1.png" alt="AI-generated green lehenga" />
-      <div class="work-caption"><h4>Green Lehenga</h4><p>AI-generated product image</p></div>
-    </div>
-    <div class="work-card" data-category="ai-image" data-lightbox="true"
-         data-gallery="images/lehenga-1.png,images/lehenga-2.png,images/lehenga-3.png,images/lehenga-4.png,images/lehenga-5.png,images/lehenga-6.png">
-      <span class="work-tag">AI Image — 6</span>
-      <img src="images/lehenga-1.png" alt="AI-generated lehenga" />
-      <div class="work-caption"><h4>Lehenga</h4><p>AI-generated product image</p></div>
-    </div>
-    <div class="work-card" data-category="ai-image" data-lightbox="true"
-         data-gallery="images/3.png,images/4.png,images/5.png,images/6.png,images/7.png,images/8.png">
-      <span class="work-tag">AI Image — 6</span>
-      <img src="images/3.png" alt="AI-generated Navratri western dress" />
-      <div class="work-caption"><h4>Navratri Western Dress</h4><p>AI-generated product image</p></div>
-    </div>
-    <div class="work-card" data-category="ai-image" data-lightbox="true"
-         data-gallery="images/purple-lehenga-1.png,images/purple-lehenga-2.png">
-      <span class="work-tag">AI Image — 2</span>
-      <img src="images/purple-lehenga-1.png" alt="AI-generated purple lehenga" />
-      <div class="work-caption"><h4>Purple Lehenga</h4><p>AI-generated product image</p></div>
-    </div>
-    <div class="work-card" data-category="ai-image" data-lightbox="true"
-         data-gallery="images/shirt-1.png,images/shirt-2.png">
-      <span class="work-tag">AI Image — 2</span>
-      <img src="images/shirt-1.png" alt="AI-generated shirt" />
-      <div class="work-caption"><h4>Shirt</h4><p>AI-generated product image</p></div>
-    </div>
-    <div class="work-card" data-category="ai-image" data-lightbox="true"
-         data-gallery="images/1.png,images/2.png">
-      <span class="work-tag">AI Image — 2</span>
-      <img src="images/1.png" alt="AI-generated suit" />
-      <div class="work-caption"><h4>Suit</h4><p>AI-generated product image</p></div>
-    </div>
-    <div class="work-card" data-category="ai-image" data-lightbox="true"
-         data-gallery="images/western-dress-1.png,images/western-dress-2.png,images/western-dress-3.png,images/western-dress-4.png">
-      <span class="work-tag">AI Image — 4</span>
-      <img src="images/western-dress-1.png" alt="AI-generated western dress" />
-      <div class="work-caption"><h4>Western Dress</h4><p>AI-generated product image</p></div>
-    </div>
+        <article class="work-card" data-category="banners" data-lightbox="true">
+          <div class="work-media">
+            <img src="images/Cambio Cramp Relief Patch design .png" alt="Cambio Cramp Relief Patch design" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Product Graphic</span>
+              <span class="work-open-hint">Preview &nearr;</span>
+            </div>
+            <h4>Cambio Cramp Relief Patch design</h4>
+            <p>Self-designed, Canva</p>
+          </div>
+        </article>
 
-    <!-- ===== AI VIDEO (each one separate, plays inline, no grouping) ===== -->
-    <div class="work-card video-card" data-category="ai-video">
-      <div class="video-frame">
-        <span class="work-tag">AI Video</span>
-        <video src="videos/work-ai-video-1.mp4" controls></video>
-      </div>
-      <div class="work-caption-static"><h4>AI Video — 1</h4><p>AI-generated, edited in CapCut</p></div>
-    </div>
-    <div class="work-card video-card" data-category="ai-video">
-      <div class="video-frame">
-        <span class="work-tag">AI Video</span>
-        <video src="videos/work-ai-video-2.mp4" controls></video>
-      </div>
-      <div class="work-caption-static"><h4>AI Video — 2</h4><p>AI-generated, edited in CapCut</p></div>
-    </div>
-    <div class="work-card video-card" data-category="ai-video">
-      <div class="video-frame">
-        <span class="work-tag">AI Video</span>
-        <video src="videos/work-ai-video-3.mp4" controls></video>
-      </div>
-      <div class="work-caption-static"><h4>AI Video — 3</h4><p>AI-generated, edited in CapCut</p></div>
-    </div>
-    <div class="work-card video-card" data-category="ai-video">
-      <div class="video-frame">
-        <span class="work-tag">AI Video</span>
-        <video src="videos/work-ai-video-4.mp4" controls></video>
-      </div>
-      <div class="work-caption-static"><h4>AI Video — 4</h4><p>AI-generated, edited in CapCut</p></div>
-    </div>
-    <div class="work-card video-card" data-category="ai-video">
-      <div class="video-frame">
-        <span class="work-tag">AI Video</span>
-        <video src="videos/work-ai-video-6.mp4" controls></video>
-      </div>
-      <div class="work-caption-static"><h4>AI Video — 6</h4><p>AI-generated, edited in CapCut</p></div>
-    </div>
-    <div class="work-card video-card" data-category="ai-video">
-      <div class="video-frame">
-        <span class="work-tag">AI Video</span>
-        <video src="videos/work-ai-video-7.mp4" controls></video>
-      </div>
-      <div class="work-caption-static"><h4>AI Video — 7</h4><p>AI-generated, edited in CapCut</p></div>
-    </div>
-    <div class="work-card video-card" data-category="ai-video">
-      <div class="video-frame">
-        <span class="work-tag">AI Video Ad</span>
-        <video src="videos/work-ai-video-ad-5.mp4" controls></video>
-      </div>
-      <div class="work-caption-static"><h4>AI Video Ad</h4><p>AI-generated ad, edited in CapCut</p></div>
-    </div>
-    <div class="work-card more-card" data-category="ai-video">
-      <p>More AI-generated videos created — this is a sample.</p>
-    </div>
+        <article class="work-card" data-category="banners" data-lightbox="true">
+          <div class="work-media">
+            <img src="images/work-navratri-banner-landscape.png" alt="Navratri Sale banner — landscape" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Banner Design</span>
+              <span class="work-open-hint">Preview &nearr;</span>
+            </div>
+            <h4>Navratri Sale — Landscape</h4>
+            <p>Self-designed, Canva</p>
+          </div>
+        </article>
 
-    <!-- ===== VIDEO EDITING (real, shot & edited — each separate) ===== -->
-    <div class="work-card video-card" data-category="video">
-      <div class="video-frame">
-        <span class="work-tag">Video Editing</span>
-        <video src="videos/work-giveaway-video.mp4" controls></video>
-      </div>
-      <div class="work-caption-static"><h4>Giveaway Winner Reel</h4><p>Shot &amp; edited in CapCut</p></div>
-    </div>
-    <div class="work-card video-card" data-category="video">
-      <div class="video-frame">
-        <span class="work-tag">Video Editing</span>
-        <video src="videos/co-ord-set-collection.mp4" controls></video>
-      </div>
-      <div class="work-caption-static"><h4>Co-Ord Set Collection</h4><p>Shot &amp; edited in CapCut</p></div>
-    </div>
-    <div class="work-card video-card" data-category="video">
-      <div class="video-frame">
-        <span class="work-tag">Video Editing</span>
-        <video src="videos/creating-lehenga-video.mp4" controls></video>
-      </div>
-      <div class="work-caption-static"><h4>Creating a Lehenga</h4><p>Behind-the-scenes, shot &amp; edited</p></div>
-    </div>
-    <div class="work-card video-card" data-category="video">
-      <div class="video-frame">
-        <span class="work-tag">Video Editing</span>
-        <video src="videos/creating-navratri-dress-video.mp4" controls></video>
-      </div>
-      <div class="work-caption-static"><h4>Creating a Navratri Dress</h4><p>Behind-the-scenes, shot &amp; edited</p></div>
-    </div>
-    <div class="work-card video-card" data-category="video">
-      <div class="video-frame">
-        <span class="work-tag">Video Editing</span>
-        <video src="videos/google-post-video.mp4" controls></video>
-      </div>
-      <div class="work-caption-static"><h4>Google Business Profile Post</h4><p>Shot &amp; edited in CapCut</p></div>
-    </div>
-    <div class="work-card video-card" data-category="video">
-      <div class="video-frame">
-        <span class="work-tag">Video Editing</span>
-        <video src="videos/lehenga-sale-ad.mp4" controls></video>
-      </div>
-      <div class="work-caption-static"><h4>Lehenga Sale Ad</h4><p>Shot &amp; edited in CapCut</p></div>
-    </div>
-    <div class="work-card more-card" data-category="video">
-      <p>More scripted, shot &amp; edited videos — this is a sample, not the full library.</p>
-    </div>
+        <article class="work-card" data-category="banners" data-lightbox="true">
+          <div class="work-media">
+            <img src="images/work-navratri-banner.png" alt="Navratri Sale banner — portrait" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Banner Design</span>
+              <span class="work-open-hint">Preview &nearr;</span>
+            </div>
+            <h4>Navratri Sale — Portrait</h4>
+            <p>Self-designed, Canva</p>
+          </div>
+        </article>
 
-    <!-- ===== SEO & SHOPIFY ===== -->
-    <div class="work-card stat-card" data-category="seo">
-      <div class="stat-card-num">350+</div>
-      <h4>Product Listings — SEO Optimized</h4>
-      <p>Titles, descriptions and keyword structure rewritten for search visibility, across multiple product categories.</p>
-    </div>
+        <article class="work-card" data-category="banners" data-lightbox="true">
+          <div class="work-media">
+            <img src="images/work-festive-grace-banner.png" alt="Festive Grace collection banner" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Banner Design</span>
+              <span class="work-open-hint">Preview &nearr;</span>
+            </div>
+            <h4>Festive Grace Collection</h4>
+            <p>Self-designed, Canva</p>
+          </div>
+        </article>
 
-    <!-- ===== ADS ===== -->
-    <div class="work-card" data-category="ads">
-      <span class="work-tag">Meta &amp; Google Ads</span>
-      <div class="work-placeholder">Live campaign — screenshot coming soon</div>
-      <div class="work-caption"><h4>Meta Ads Campaign</h4><p>Campaign setup &amp; audience targeting</p></div>
-    </div>
+        <article class="work-card" data-category="banners" data-lightbox="true">
+          <div class="work-media">
+            <img src="images/work-festive-grace-banner-landscape.png.png" alt="Summer sale banner — landscape" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Banner Design</span>
+              <span class="work-open-hint">Preview &nearr;</span>
+            </div>
+            <h4>Summer Sale — Landscape</h4>
+            <p>Self-designed, Canva</p>
+          </div>
+        </article>
 
-  </div>
-</section>
+        <article class="work-card" data-category="banners" data-lightbox="true">
+          <div class="work-media">
+            <img src="images/work-kurti-infographic.png" alt="Black Viscose Kurti product infographic" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Product Graphic</span>
+              <span class="work-open-hint">Preview &nearr;</span>
+            </div>
+            <h4>Product Infographic</h4>
+            <p>Self-designed, Canva</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="banners" data-lightbox="true">
+          <div class="work-media">
+            <img src="images/work-summer-banner.png" alt="Summer sale banner — portrait" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Banner Design</span>
+              <span class="work-open-hint">Preview &nearr;</span>
+            </div>
+            <h4>Summer Sale — Portrait</h4>
+            <p>Self-designed, Canva</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="banners" data-lightbox="true">
+          <div class="work-media">
+            <img src="images/work-summer-banner-landscape.png" alt="Summer sale banner — landscape" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Banner Design</span>
+              <span class="work-open-hint">Preview &nearr;</span>
+            </div>
+            <h4>Summer Sale — Landscape</h4>
+            <p>Self-designed, Canva</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="banners" data-lightbox="true">
+          <div class="work-media">
+            <img src="images/work-summer1-banner-landscape.png" alt="Summer sale banner variant 1" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Banner Design</span>
+              <span class="work-open-hint">Preview &nearr;</span>
+            </div>
+            <h4>Summer Sale — Variant 1</h4>
+            <p>Self-designed, Canva</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="banners" data-lightbox="true">
+          <div class="work-media">
+            <img src="images/work-summer3-banner-landscape.png" alt="Summer sale banner variant 2" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Banner Design</span>
+              <span class="work-open-hint">Preview &nearr;</span>
+            </div>
+            <h4>Summer Sale — Variant 2</h4>
+            <p>Self-designed, Canva</p>
+          </div>
+        </article>
+
+        <!-- ===== CAROUSEL POSTS (each card = one Instagram carousel, tap to browse all slides) ===== -->
+        <article class="work-card" data-category="carousel" data-lightbox="true"
+                 data-gallery="images/co-ord-set-carousel-post-1.png,images/co-ord-set-carousel-post-2.png,images/co-ord-set-carousel-post-3.png,images/co-ord-set-carousel-post-4.png,images/co-ord-set-carousel-post-5.png,images/co-ord-set-carousel-post-6.png,images/co-ord-set-carousel-post-7.png">
+          <div class="work-media">
+            <img src="images/co-ord-set-carousel-post-1.png" alt="Co-ord set Instagram carousel post" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Carousel Post — 7 slides</span>
+              <span class="work-open-hint">Gallery &nearr;</span>
+            </div>
+            <h4>Co-Ord Set</h4>
+            <p>Instagram carousel, self-designed</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="carousel" data-lightbox="true"
+                 data-gallery="images/kurti-carousel-post-1.png,images/kurti-carousel-post-2.png,images/kurti-carousel-post-3.png,images/kurti-carousel-post-4.png,images/kurti-carousel-post-5.png,images/kurti-carousel-post-6.png">
+          <div class="work-media">
+            <img src="images/kurti-carousel-post-1.png" alt="Kurti Instagram carousel post" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Carousel Post — 6 slides</span>
+              <span class="work-open-hint">Gallery &nearr;</span>
+            </div>
+            <h4>Kurti</h4>
+            <p>Instagram carousel, self-designed</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="carousel" data-lightbox="true"
+                 data-gallery="images/kurti2-carousel-post-1.png,images/kurti2-carousel-post-2.png,images/kurti2-carousel-post-3.png">
+          <div class="work-media">
+            <img src="images/kurti2-carousel-post-1.png" alt="Kurti Instagram carousel post, second set" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Carousel Post — 3 slides</span>
+              <span class="work-open-hint">Gallery &nearr;</span>
+            </div>
+            <h4>Kurti — Set 2</h4>
+            <p>Instagram carousel, self-designed</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="carousel" data-lightbox="true"
+                 data-gallery="images/lehenga-carousel-post-1.png,images/lehenga-carousel-post-2.png,images/lehenga-carousel-post-3.png">
+          <div class="work-media">
+            <img src="images/lehenga-carousel-post-1.png" alt="Lehenga Instagram carousel post" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Carousel Post — 3 slides</span>
+              <span class="work-open-hint">Gallery &nearr;</span>
+            </div>
+            <h4>Lehenga</h4>
+            <p>Instagram carousel, self-designed</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="carousel" data-lightbox="true"
+                 data-gallery="images/location-carousel-post-1.png,images/location-carousel-post-2.png,images/location-carousel-post-3.png,images/location-carousel-post-4.png">
+          <div class="work-media">
+            <img src="images/location-carousel-post-1.png" alt="Location-themed Instagram carousel post" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Carousel Post — 4 slides</span>
+              <span class="work-open-hint">Gallery &nearr;</span>
+            </div>
+            <h4>Location Series</h4>
+            <p>Instagram carousel, self-designed</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="carousel" data-lightbox="true"
+                 data-gallery="images/premium-lehenga-1.png,images/premium-lehenga-2.png,images/premium-lehenga-3.png,images/premium-lehenga-4.png,images/premium-lehenga-5.png,images/premium-lehenga-6.png">
+          <div class="work-media">
+            <img src="images/premium-lehenga-1.png" alt="Premium lehenga collection carousel post" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Carousel Post — 6 slides</span>
+              <span class="work-open-hint">Gallery &nearr;</span>
+            </div>
+            <h4>Premium Lehenga Collection</h4>
+            <p>Instagram carousel, self-designed</p>
+          </div>
+        </article>
+
+        <!-- ===== AI IMAGE (each card = one product set, tap to browse all angles) ===== -->
+        <article class="work-card" data-category="ai-image" data-lightbox="true"
+                 data-gallery="images/blue-co-ord-set-1.png,images/blue-co-ord-set-2.png,images/blue-co-ord-set-3.png,images/blue-co-ord-set-4.png">
+          <div class="work-media">
+            <img src="images/blue-co-ord-set-1.png" alt="AI-generated blue co-ord set" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Image — 4</span>
+              <span class="work-open-hint">Gallery &nearr;</span>
+            </div>
+            <h4>Blue Co-Ord Set</h4>
+            <p>AI-generated product image</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="ai-image" data-lightbox="true"
+                 data-gallery="images/co-ord-set-1.png,images/co-ord-set-2.png,images/co-ord-set-3.png,images/co-ord-set-4.png,images/co-ord-set-5.png">
+          <div class="work-media">
+            <img src="images/co-ord-set-1.png" alt="AI-generated co-ord set" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Image — 5</span>
+              <span class="work-open-hint">Gallery &nearr;</span>
+            </div>
+            <h4>Co-Ord Set</h4>
+            <p>AI-generated product image</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="ai-image" data-lightbox="true"
+                 data-gallery="images/green-lehenga-1.png,images/green-lehenga-2.png,images/green-lehenga-3.png,images/green-lehenga-4.png,images/green-lehenga-5.png,images/green-lehenga-6.png">
+          <div class="work-media">
+            <img src="images/green-lehenga-1.png" alt="AI-generated green lehenga" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Image — 6</span>
+              <span class="work-open-hint">Gallery &nearr;</span>
+            </div>
+            <h4>Green Lehenga</h4>
+            <p>AI-generated product image</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="ai-image" data-lightbox="true"
+                 data-gallery="images/lehenga-1.png,images/lehenga-2.png,images/lehenga-3.png,images/lehenga-4.png,images/lehenga-5.png,images/lehenga-6.png">
+          <div class="work-media">
+            <img src="images/lehenga-1.png" alt="AI-generated lehenga" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Image — 6</span>
+              <span class="work-open-hint">Gallery &nearr;</span>
+            </div>
+            <h4>Lehenga</h4>
+            <p>AI-generated product image</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="ai-image" data-lightbox="true"
+                 data-gallery="images/3.png,images/4.png,images/5.png,images/6.png,images/7.png,images/8.png">
+          <div class="work-media">
+            <img src="images/3.png" alt="AI-generated Navratri western dress" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Image — 6</span>
+              <span class="work-open-hint">Gallery &nearr;</span>
+            </div>
+            <h4>Navratri Western Dress</h4>
+            <p>AI-generated product image</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="ai-image" data-lightbox="true"
+                 data-gallery="images/purple-lehenga-1.png,images/purple-lehenga-2.png">
+          <div class="work-media">
+            <img src="images/purple-lehenga-1.png" alt="AI-generated purple lehenga" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Image — 2</span>
+              <span class="work-open-hint">Gallery &nearr;</span>
+            </div>
+            <h4>Purple Lehenga</h4>
+            <p>AI-generated product image</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="ai-image" data-lightbox="true"
+                 data-gallery="images/shirt-1.png,images/shirt-2.png">
+          <div class="work-media">
+            <img src="images/shirt-1.png" alt="AI-generated shirt" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Image — 2</span>
+              <span class="work-open-hint">Gallery &nearr;</span>
+            </div>
+            <h4>Shirt</h4>
+            <p>AI-generated product image</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="ai-image" data-lightbox="true"
+                 data-gallery="images/1.png,images/2.png">
+          <div class="work-media">
+            <img src="images/1.png" alt="AI-generated suit" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Image — 2</span>
+              <span class="work-open-hint">Gallery &nearr;</span>
+            </div>
+            <h4>Suit</h4>
+            <p>AI-generated product image</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="ai-image" data-lightbox="true"
+                 data-gallery="images/western-dress-1.png,images/western-dress-2.png,images/western-dress-3.png,images/western-dress-4.png">
+          <div class="work-media">
+            <img src="images/western-dress-1.png" alt="AI-generated western dress" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Image — 4</span>
+              <span class="work-open-hint">Gallery &nearr;</span>
+            </div>
+            <h4>Western Dress</h4>
+            <p>AI-generated product image</p>
+          </div>
+        </article>
+
+        <!-- ===== AI VIDEO (each one separate, plays inline, caption opens Lightbox) ===== -->
+        <article class="work-card video-card" data-category="ai-video">
+          <div class="work-media">
+            <video src="videos/work-ai-video-1.mp4" controls preload="metadata"></video>
+          </div>
+          <div class="work-meta work-meta-trigger">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Video</span>
+              <span class="work-open-hint">Expand &nearr;</span>
+            </div>
+            <h4>AI Video — 1</h4>
+            <p>AI-generated, edited in CapCut</p>
+          </div>
+        </article>
+
+        <article class="work-card video-card" data-category="ai-video">
+          <div class="work-media">
+            <video src="videos/work-ai-video-2.mp4" controls preload="metadata"></video>
+          </div>
+          <div class="work-meta work-meta-trigger">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Video</span>
+              <span class="work-open-hint">Expand &nearr;</span>
+            </div>
+            <h4>AI Video — 2</h4>
+            <p>AI-generated, edited in CapCut</p>
+          </div>
+        </article>
+
+        <article class="work-card video-card" data-category="ai-video">
+          <div class="work-media">
+            <video src="videos/work-ai-video-3.mp4" controls preload="metadata"></video>
+          </div>
+          <div class="work-meta work-meta-trigger">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Video</span>
+              <span class="work-open-hint">Expand &nearr;</span>
+            </div>
+            <h4>AI Video — 3</h4>
+            <p>AI-generated, edited in CapCut</p>
+          </div>
+        </article>
+
+        <article class="work-card video-card" data-category="ai-video">
+          <div class="work-media">
+            <video src="videos/work-ai-video-4.mp4" controls preload="metadata"></video>
+          </div>
+          <div class="work-meta work-meta-trigger">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Video</span>
+              <span class="work-open-hint">Expand &nearr;</span>
+            </div>
+            <h4>AI Video — 4</h4>
+            <p>AI-generated, edited in CapCut</p>
+          </div>
+        </article>
+
+        <article class="work-card video-card" data-category="ai-video">
+          <div class="work-media">
+            <video src="videos/work-ai-video-6.mp4" controls preload="metadata"></video>
+          </div>
+          <div class="work-meta work-meta-trigger">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Video</span>
+              <span class="work-open-hint">Expand &nearr;</span>
+            </div>
+            <h4>AI Video — 6</h4>
+            <p>AI-generated, edited in CapCut</p>
+          </div>
+        </article>
+
+        <article class="work-card video-card" data-category="ai-video">
+          <div class="work-media">
+            <video src="videos/work-ai-video-7.mp4" controls preload="metadata"></video>
+          </div>
+          <div class="work-meta work-meta-trigger">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Video</span>
+              <span class="work-open-hint">Expand &nearr;</span>
+            </div>
+            <h4>AI Video — 7</h4>
+            <p>AI-generated, edited in CapCut</p>
+          </div>
+        </article>
+
+        <article class="work-card video-card" data-category="ai-video">
+          <div class="work-media">
+            <video src="videos/work-ai-video-ad-5.mp4" controls preload="metadata"></video>
+          </div>
+          <div class="work-meta work-meta-trigger">
+            <div class="work-meta-top">
+              <span class="work-tag">AI Video Ad</span>
+              <span class="work-open-hint">Expand &nearr;</span>
+            </div>
+            <h4>AI Video Ad</h4>
+            <p>AI-generated ad, edited in CapCut</p>
+          </div>
+        </article>
+
+        <article class="work-card more-card" data-category="ai-video">
+          <span class="work-tag">Archive Note</span>
+          <p>More AI-generated videos created — this is a sample.</p>
+        </article>
+
+        <!-- ===== VIDEO EDITING (real, shot & edited — each separate) ===== -->
+        <article class="work-card video-card" data-category="video">
+          <div class="work-media">
+            <video src="videos/work-giveaway-video.mp4" controls preload="metadata"></video>
+          </div>
+          <div class="work-meta work-meta-trigger">
+            <div class="work-meta-top">
+              <span class="work-tag">Video Editing</span>
+              <span class="work-open-hint">Expand &nearr;</span>
+            </div>
+            <h4>Giveaway Winner Reel</h4>
+            <p>Shot &amp; edited in CapCut</p>
+          </div>
+        </article>
+
+        <article class="work-card video-card" data-category="video">
+          <div class="work-media">
+            <video src="videos/co-ord-set-collection.mp4" controls preload="metadata"></video>
+          </div>
+          <div class="work-meta work-meta-trigger">
+            <div class="work-meta-top">
+              <span class="work-tag">Video Editing</span>
+              <span class="work-open-hint">Expand &nearr;</span>
+            </div>
+            <h4>Co-Ord Set Collection</h4>
+            <p>Shot &amp; edited in CapCut</p>
+          </div>
+        </article>
+
+        <article class="work-card video-card" data-category="video">
+          <div class="work-media">
+            <video src="videos/creating-lehenga-video.mp4" controls preload="metadata"></video>
+          </div>
+          <div class="work-meta work-meta-trigger">
+            <div class="work-meta-top">
+              <span class="work-tag">Video Editing</span>
+              <span class="work-open-hint">Expand &nearr;</span>
+            </div>
+            <h4>Creating a Lehenga</h4>
+            <p>Behind-the-scenes, shot &amp; edited</p>
+          </div>
+        </article>
+
+        <article class="work-card video-card" data-category="video">
+          <div class="work-media">
+            <video src="videos/creating-navratri-dress-video.mp4" controls preload="metadata"></video>
+          </div>
+          <div class="work-meta work-meta-trigger">
+            <div class="work-meta-top">
+              <span class="work-tag">Video Editing</span>
+              <span class="work-open-hint">Expand &nearr;</span>
+            </div>
+            <h4>Creating a Navratri Dress</h4>
+            <p>Behind-the-scenes, shot &amp; edited</p>
+          </div>
+        </article>
+
+        <article class="work-card video-card" data-category="video">
+          <div class="work-media">
+            <video src="videos/google-post-video.mp4" controls preload="metadata"></video>
+          </div>
+          <div class="work-meta work-meta-trigger">
+            <div class="work-meta-top">
+              <span class="work-tag">Video Editing</span>
+              <span class="work-open-hint">Expand &nearr;</span>
+            </div>
+            <h4>Google Business Profile Post</h4>
+            <p>Shot &amp; edited in CapCut</p>
+          </div>
+        </article>
+
+        <article class="work-card video-card" data-category="video">
+          <div class="work-media">
+            <video src="videos/lehenga-sale-ad.mp4" controls preload="metadata"></video>
+          </div>
+          <div class="work-meta work-meta-trigger">
+            <div class="work-meta-top">
+              <span class="work-tag">Video Editing</span>
+              <span class="work-open-hint">Expand &nearr;</span>
+            </div>
+            <h4>Lehenga Sale Ad</h4>
+            <p>Shot &amp; edited in CapCut</p>
+          </div>
+        </article>
+
+        <article class="work-card more-card" data-category="video">
+          <span class="work-tag">Archive Note</span>
+          <p>More scripted, shot &amp; edited videos — this is a sample, not the full library.</p>
+        </article>
+
+        <!-- ===== SEO & SHOPIFY ===== -->
+        <article class="work-card stat-card" data-category="seo">
+          <span class="work-tag">SEO &amp; Shopify</span>
+          <div class="stat-card-num">350+</div>
+          <h4>Product Listings — SEO Optimized</h4>
+          <p>Titles, descriptions and keyword structure rewritten for search visibility, across multiple product categories.</p>
+        </article>
+
+        <!-- ===== ADS ===== -->
+        <article class="work-card" data-category="ads">
+          <div class="work-placeholder">Live campaign — screenshot coming soon</div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Meta &amp; Google Ads</span>
+            </div>
+            <h4>Meta Ads Campaign</h4>
+            <p>Campaign setup &amp; audience targeting</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
   <div class="wrap footer-inner">
-    <div class="footer-copy">© 2026 G1 Growth — Ganesh Varma</div>
+    <div class="footer-brand">
+      <a href="index.html" class="footer-mark">G1<span>.</span>Growth</a>
+      <div class="footer-copy">© 2026 G1 Growth — Ganesh Varma</div>
+    </div>
     <ul class="footer-links">
       <li><a href="mailto:ganeshvarma.work@gmail.com">Email</a></li>
       <li><a href="work.html">Work</a></li>
       <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
   </div>
 </footer>
 
 <!-- Lightbox -->
-<div class="lightbox">
-  <button class="lightbox-close" aria-label="Close">&times;</button>
-  <button class="lightbox-prev" aria-label="Previous">&#8249;</button>
-  <button class="lightbox-next" aria-label="Next">&#8250;</button>
+<div class="lightbox" aria-hidden="true" role="dialog" aria-label="Project preview">
+  <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+  <button type="button" class="lightbox-prev" aria-label="Previous">&#8249;</button>
+  <button type="button" class="lightbox-next" aria-label="Next">&#8250;</button>
   <div class="lightbox-inner">
-    <div class="lightbox-img-wrap"></div>
+    <div class="lightbox-media-wrap"></div>
     <div class="lightbox-dots"></div>
     <div class="lightbox-body">
-      <h3 class="lightbox-title"></h3>
-      <p class="lightbox-desc"></p>
+      <div>
+        <h3 class="lightbox-title"></h3>
+        <p class="lightbox-desc"></p>
+      </div>
+      <span class="lightbox-counter"></span>
     </div>
   </div>
 </div>
