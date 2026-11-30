@@ -255,7 +255,12 @@ if (lightbox) {
     if (!item) return;
 
     if (item.type === "video") {
-      lightboxMediaWrap.innerHTML = `<video src="${item.src}" controls autoplay playsinline></video>`;
+      lightboxMediaWrap.innerHTML = `
+      <div class="lightbox-video-container">
+        <video src="${item.src}" controls controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture autoplay playsinline></video>
+      </div>`;
+    const lbVid = lightboxMediaWrap.querySelector("video");
+    lbVid?.addEventListener("contextmenu", (e) => e.preventDefault());
     } else {
       lightboxMediaWrap.innerHTML = `<img src="${item.src}" alt="${item.alt || ""}">`;
     }
@@ -318,11 +323,28 @@ if (lightbox) {
     });
   });
 
-  // Video cards: clicking caption / Expand trigger opens video in Lightbox without hijacking inline controls
-  document.querySelectorAll(".work-card.video-card .work-meta-trigger").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const card = trigger.closest(".work-card");
-      const videoEl = card?.querySelector("video");
+  // Video cards: clicking anywhere on the tile opens in fullscreen Cinema Lightbox
+  document.querySelectorAll(".work-card.video-card, [data-video-lightbox='true']").forEach((card) => {
+    const videoEl = card.querySelector("video");
+
+    // Desktop hover preview (muted play on hover, pause on leave)
+    card.addEventListener("mouseenter", () => {
+      if (window.innerWidth > 768 && videoEl) {
+        if (!videoEl.src && videoEl.dataset.src) {
+          videoEl.src = videoEl.dataset.src;
+        }
+        videoEl.play().catch(() => {});
+      }
+    });
+
+    card.addEventListener("mouseleave", () => {
+      if (videoEl && !videoEl.paused) {
+        videoEl.pause();
+      }
+    });
+
+    // Click opens Cinema Lightbox
+    card.addEventListener("click", () => {
       const src = videoEl?.getAttribute("src") || videoEl?.dataset.src;
       if (!src) return;
       if (videoEl && !videoEl.paused) videoEl.pause();
