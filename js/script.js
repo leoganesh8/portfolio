@@ -97,7 +97,7 @@ function getGapSize() {
 function layoutMasonry() {
   if (!portfolioGrid) return;
 
-  if (window.innerWidth <= 580) {
+  if (window.innerWidth <= 640) {
     portfolioGrid.classList.remove("masonry-active");
     portfolioCards.forEach((card) => {
       card.style.gridRowEnd = "";
