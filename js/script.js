@@ -383,5 +383,29 @@ allVideos.forEach((vid) => {
     allVideos.forEach((other) => {
       if (other !== vid && !other.paused) other.pause();
     });
+    // Hide play overlay on this video's container
+    vid.closest(".work-media")?.classList.add("is-playing");
   });
+  vid.addEventListener("pause", () => {
+    vid.closest(".work-media")?.classList.remove("is-playing");
+  });
+  vid.addEventListener("ended", () => {
+    vid.closest(".work-media")?.classList.remove("is-playing");
+  });
+});
+
+// ===== Content protection — block right-click on images & videos =====
+document.addEventListener("contextmenu", (e) => {
+  if (
+    e.target.tagName === "IMG" ||
+    e.target.tagName === "VIDEO" ||
+    e.target.closest(".work-media")
+  ) {
+    e.preventDefault();
+  }
+});
+
+// Disable native drag on all media
+document.querySelectorAll("img, video").forEach((el) => {
+  el.addEventListener("dragstart", (e) => e.preventDefault());
 });

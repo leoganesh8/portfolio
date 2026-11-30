@@ -1686,3 +1686,111 @@ footer {
 .footer-links a:hover::after {
   transform: scaleX(1);
 }
+
+/* ===================================================================
+   CONTENT PROTECTION — no drag, no select on media
+   =================================================================== */
+img,
+video {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ===================================================================
+   VIDEO PLAY BUTTON OVERLAY
+   =================================================================== */
+.work-media {
+  position: relative; /* ensure stacking context */
+}
+
+/* The circular play button */
+.vid-play-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* clicks pass through to <video> */
+  z-index: 4;
+  transition: opacity 0.28s ease;
+}
+
+.vid-play-btn svg {
+  width: 56px;
+  height: 56px;
+  filter: drop-shadow(0 4px 16px rgba(18,44,79,0.35));
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+/* Hide overlay once video is playing */
+.work-media video:not([paused]) ~ .vid-play-btn,
+.work-media.is-playing .vid-play-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Subtle scale on card hover so it feels interactive */
+.work-card.video-card:hover .vid-play-btn svg {
+  transform: scale(1.12);
+  filter: drop-shadow(0 6px 22px rgba(18,44,79,0.5));
+}
+
+/* ===================================================================
+   PREMIUM POLISH — refined typography & card details
+   =================================================================== */
+
+/* Tighter, more editorial heading kerning */
+.work-card h4 {
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+/* Thin hairline separators between filter tabs and grid */
+.filter-tabs {
+  border-bottom: 1px solid rgba(18,44,79,0.12);
+  padding-bottom: 0.25rem;
+}
+
+/* Active filter tab — clean underline instead of a boxy fill */
+.filter-tab.active {
+  font-weight: 700;
+  border-bottom: 2px solid var(--midnight);
+  padding-bottom: 0.1rem;
+}
+
+/* Video card: very subtle inner glow so it reads as "media" */
+.work-card.video-card {
+  box-shadow: 0 1px 4px rgba(18,44,79,0.07), 0 0 0 1px rgba(18,44,79,0.07);
+}
+
+.work-card.video-card:hover {
+  box-shadow: 0 4px 20px rgba(18,44,79,0.13), 0 0 0 1.5px rgba(18,44,79,0.15);
+}
+
+/* ===================================================================
+   "PLAY" LABEL BADGE — below the circle, only while not playing
+   =================================================================== */
+.vid-play-btn::after {
+  content: "▶  Play Video";
+  position: absolute;
+  bottom: 1.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-body, "Plus Jakarta Sans", sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--pearl, #FBF9E4);
+  background: rgba(18,44,79,0.72);
+  padding: 0.22em 0.75em;
+  border-radius: 2em;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.work-media.is-playing .vid-play-btn::after {
+  display: none;
+}
