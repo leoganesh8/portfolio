@@ -130,12 +130,71 @@ if (portfolioGrid) {
     }
   });
   portfolioGrid.querySelectorAll("video").forEach((vid) => {
-    if (vid.readyState < 1) {
-      vid.addEventListener("loadedmetadata", layoutMasonry, { once: true });
+    const media = vid.closest(".work-media");
+    if (vid.readyState >= 1) {
+      media?.classList.add("video-ready");
+    } else {
+      vid.addEventListener("loadedmetadata", () => {
+        media?.classList.add("video-ready");
+        layoutMasonry();
+      }, { once: true });
     }
   });
   window.addEventListener("load", layoutMasonry);
   window.addEventListener("resize", layoutMasonry);
+}
+
+// ===== Lazy-load videos only near viewport or active filter =====
+const lazyVideos = Array.from(document.querySelectorAll("video[data-src]"));
+
+function activateVideo(vid) {
+  if (!vid || !vid.dataset.src || vid.getAttribute("src")) return;
+  vid.src = vid.dataset.src;
+  vid.preload = "metadata";
+  const media = vid.closest(".work-media");
+  if (vid.readyState >= 1) {
+    media?.classList.add("video-ready");
+    layoutMasonry();
+  } else {
+    vid.addEventListener("loadedmetadata", () => {
+      media?.classList.add("video-ready");
+      layoutMasonry();
+    }, { once: true });
+  }
+}
+
+function checkVisibleVideos() {
+  lazyVideos.forEach((vid) => {
+    if (vid.getAttribute("src")) return;
+    const card = vid.closest(".work-card");
+    if (card && card.classList.contains("hidden-card")) return;
+    const rect = vid.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 350 && rect.bottom > -350) {
+      activateVideo(vid);
+    }
+  });
+}
+
+if (lazyVideos.length) {
+  if ("IntersectionObserver" in window) {
+    const videoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const vid = entry.target;
+            const card = vid.closest(".work-card");
+            if (card && card.classList.contains("hidden-card")) return;
+            activateVideo(vid);
+            videoObserver.unobserve(vid);
+          }
+        });
+      },
+      { rootMargin: "350px 0px" }
+    );
+    lazyVideos.forEach((vid) => videoObserver.observe(vid));
+  } else {
+    lazyVideos.forEach(activateVideo);
+  }
 }
 
 // ===== Portfolio page: filter tabs =====
@@ -167,7 +226,10 @@ if (filterTabs.length) {
         }
       });
 
-      requestAnimationFrame(layoutMasonry);
+      requestAnimationFrame(() => {
+        layoutMasonry();
+        checkVisibleVideos();
+      });
     });
   });
 }
@@ -261,7 +323,7 @@ if (lightbox) {
     trigger.addEventListener("click", () => {
       const card = trigger.closest(".work-card");
       const videoEl = card?.querySelector("video");
-      const src = videoEl?.getAttribute("src");
+      const src = videoEl?.getAttribute("src") || videoEl?.dataset.src;
       if (!src) return;
       if (videoEl && !videoEl.paused) videoEl.pause();
       const title = card.querySelector("h4")?.textContent || "";

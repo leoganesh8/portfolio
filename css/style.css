@@ -823,6 +823,30 @@ button {
   display: block;
 }
 
+.work-card.video-card .work-media:not(.video-ready) {
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--midnight-06);
+}
+
+.work-card.video-card .work-media:not(.video-ready)::before {
+  content: "Loading video preview…";
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--midnight-75);
+}
+
+.work-card.video-card .work-media:not(.video-ready) video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
 .work-meta {
   padding: 16px 18px 18px;
   border-top: 1px solid var(--midnight-12);
