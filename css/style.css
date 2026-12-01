@@ -1900,12 +1900,13 @@ video {
 .filter-tabs {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 4px;
   flex-wrap: wrap;
-  padding: 8px;
+  padding: 6px;
   background-color: rgba(18, 44, 79, 0.05);
   border: 1px solid rgba(18, 44, 79, 0.1);
-  border-radius: 999px;
+  border-radius: 18px;
   margin-bottom: 40px;
 }
 
@@ -1913,10 +1914,10 @@ video {
   border: none;
   background: transparent;
   color: var(--midnight-75);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  padding: 8px 20px;
-  border-radius: 999px;
+  padding: 8px 14px;
+  border-radius: 12px;
   transition: all 0.25s var(--ease);
   cursor: pointer;
   white-space: nowrap;
@@ -2385,18 +2386,54 @@ footer :focus-visible,
 }
 
 /* ============================================
-   Services Upcoming Slot & Pricing / Engagement
+   Prominent Service Card & Pricing / Engagement
    ============================================ */
-.skill-category.is-upcoming {
-  border-style: dashed;
-  border-color: rgba(18, 44, 79, 0.28);
-  background-color: var(--midnight-03);
+.skill-category.featured-service {
+  background-color: var(--midnight);
+  color: var(--pearl);
+  border-color: var(--midnight);
+  box-shadow: 0 20px 42px -12px rgba(18, 44, 79, 0.28);
 }
 
-.tag-chip.upcoming {
-  border-style: dashed;
-  border-color: var(--midnight-55);
+.skill-category.featured-service:hover {
+  background-color: var(--midnight);
+  border-color: var(--midnight);
+}
+
+.skill-category.featured-service .skill-cat-num,
+.skill-category.featured-service .cat-desc {
+  color: var(--pearl-78);
+}
+
+.skill-category.featured-service .tag-chip {
+  color: var(--pearl);
+  border-color: var(--pearl-22);
+  background-color: var(--pearl-08);
+}
+
+.skill-category.featured-service:hover .tag-chip {
+  border-color: var(--pearl-55);
+}
+
+.skill-category.featured-service .tag-chip.highlight {
+  background-color: var(--pearl);
+  color: var(--midnight);
+  border-color: var(--pearl);
   font-weight: 600;
+}
+
+.service-featured-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background-color: var(--pearl-14);
+  border: 1px solid var(--pearl-22);
+  color: var(--pearl);
+  margin-bottom: 14px;
 }
 
 .pricing-section {
@@ -2414,7 +2451,8 @@ footer :focus-visible,
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 36px 30px;
+  height: 100%;
+  padding: 34px 28px;
   background-color: var(--pearl);
   color: var(--midnight);
   border: 1.5px solid var(--midnight-18);
@@ -2439,35 +2477,61 @@ footer :focus-visible,
   box-shadow: 0 28px 54px -12px rgba(18, 44, 79, 0.38);
 }
 
+.pricing-body {
+  display: flex;
+  flex-direction: column;
+}
+
 .pricing-tier {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--midnight-75);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .pricing-card.featured .pricing-tier {
-  color: var(--pearl-78);
+  color: var(--pearl);
+}
+
+.popular-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: var(--pearl);
+  color: var(--midnight);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .pricing-card h3 {
   font-family: var(--font-display);
-  font-size: 1.48rem;
+  font-size: 1.44rem;
   line-height: 1.2;
   margin-bottom: 14px;
 }
 
 .pricing-price {
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: 1.58rem;
   font-weight: 700;
-  line-height: 1.2;
-  padding-bottom: 18px;
-  margin-bottom: 18px;
+  line-height: 1.25;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--midnight-12);
+}
+
+.pricing-price .price-unit {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  opacity: 0.85;
+  white-space: nowrap;
 }
 
 .pricing-card.featured .pricing-price {
@@ -2475,10 +2539,10 @@ footer :focus-visible,
 }
 
 .pricing-desc {
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   color: var(--midnight-75);
-  line-height: 1.6;
-  margin-bottom: 22px;
+  line-height: 1.55;
+  margin-bottom: 20px;
 }
 
 .pricing-card.featured .pricing-desc {
@@ -2487,18 +2551,18 @@ footer :focus-visible,
 
 .pricing-list {
   list-style: none;
-  margin: 0 0 28px;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .pricing-list li {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   line-height: 1.45;
 }
 
@@ -2507,6 +2571,30 @@ footer :focus-visible,
   height: 17px;
   flex-shrink: 0;
   margin-top: 2px;
+}
+
+.pricing-footer {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--midnight-12);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pricing-card.featured .pricing-footer {
+  border-top-color: var(--pearl-14);
+}
+
+.pricing-footnote {
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: var(--midnight-75);
+  margin: 0;
+}
+
+.pricing-card.featured .pricing-footnote {
+  color: var(--pearl-78);
 }
 
 .pricing-cta {
@@ -2531,10 +2619,209 @@ footer :focus-visible,
     grid-template-columns: 1fr;
     gap: 20px;
   }
+  .pricing-card {
+    height: auto;
+  }
 }
 
 @media (max-width: 640px) {
   .pricing-card {
-    padding: 28px 22px;
+    padding: 26px 20px;
+  }
+}
+
+/* ============================================
+   WORK PAGE — B2B CRM Case Study Spotlight Card
+   ============================================ */
+.work-card.crm-case-card {
+  grid-column: 1 / -1;
+  background-color: var(--midnight) !important;
+  color: var(--pearl) !important;
+  border: 1.5px solid var(--midnight) !important;
+  cursor: default !important;
+  padding: 36px 34px;
+  box-shadow: 0 22px 46px -14px rgba(18, 44, 79, 0.28) !important;
+}
+
+.work-card.crm-case-card:hover {
+  transform: translateY(-3px) !important;
+  border-color: var(--midnight) !important;
+  box-shadow: 0 26px 52px -12px rgba(18, 44, 79, 0.34) !important;
+}
+
+.crm-case-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.crm-case-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.crm-case-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--pearl-78);
+}
+
+.crm-client-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--pearl);
+  color: var(--midnight);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.crm-case-intro h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.18;
+  color: var(--pearl);
+  margin-bottom: 18px;
+}
+
+.crm-metrics-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.crm-metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--pearl-08);
+  border: 1px solid var(--pearl-22);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--pearl);
+}
+
+.crm-challenge {
+  padding: 14px 16px;
+  border-left: 2px solid var(--pearl);
+  background-color: var(--pearl-08);
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 20px;
+}
+
+.crm-challenge-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--pearl-78);
+  margin-bottom: 5px;
+}
+
+.crm-challenge p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--pearl-90);
+}
+
+.crm-tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.crm-tool-chip {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 4px;
+  border: 1px solid var(--pearl-22);
+  color: var(--pearl-78);
+}
+
+.crm-case-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 6px;
+  background-color: var(--pearl);
+  color: var(--midnight);
+  font-size: 0.88rem;
+  font-weight: 700;
+  border: 1px solid var(--pearl);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.crm-case-cta:hover {
+  background-color: transparent;
+  color: var(--pearl);
+}
+
+.crm-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.crm-pillar {
+  padding: 18px 18px 20px;
+  background-color: var(--pearl-08);
+  border: 1px solid var(--pearl-14);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.crm-pillar-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--pearl-78);
+}
+
+.crm-pillar h4 {
+  font-family: var(--font-body) !important;
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  color: var(--pearl) !important;
+  line-height: 1.3 !important;
+}
+
+.crm-pillar p {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--pearl-78);
+}
+
+@media (max-width: 980px) {
+  .crm-case-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .work-card.crm-case-card {
+    padding: 24px 18px !important;
+  }
+  .crm-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 }
