@@ -1977,7 +1977,10 @@ video {
   .portfolio-grid {
     grid-template-columns: repeat(2, 1fr) !important;
     column-gap: 20px !important;
-    row-gap: 20px !important;
+    row-gap: 20px;
+  }
+  .portfolio-grid.masonry-active {
+    row-gap: 0 !important;
   }
 }
 
@@ -2011,6 +2014,23 @@ video {
     border-color: rgba(18, 44, 79, 0.4) !important;
     box-shadow: 0 20px 40px -8px rgba(18, 44, 79, 0.16), 0 4px 12px rgba(18, 44, 79, 0.06) !important;
   }
+}
+
+.work-card.stat-card {
+  background-color: var(--midnight) !important;
+  color: var(--pearl) !important;
+  border-color: var(--midnight) !important;
+  cursor: default !important;
+}
+
+.work-card.stat-card:hover {
+  border-color: var(--midnight) !important;
+}
+
+.work-card.more-card {
+  background-color: var(--pearl) !important;
+  border-style: dashed !important;
+  cursor: default !important;
 }
 
 .work-media {
