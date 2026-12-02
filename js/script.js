@@ -1,3 +1,13 @@
+// ===== Navbar scroll elevation =====
+const mainNav = document.querySelector(".nav");
+if (mainNav) {
+  const onScrollNav = () => {
+    mainNav.classList.toggle("scrolled", window.scrollY > 12);
+  };
+  window.addEventListener("scroll", onScrollNav, { passive: true });
+  onScrollNav();
+}
+
 // ===== Mobile navigation toggle =====
 const navToggle = document.querySelector(".nav-toggle");
 const mobileMenu = document.querySelector(".mobile-menu");
