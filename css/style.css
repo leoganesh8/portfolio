@@ -3582,3 +3582,202 @@ html.theme-ready .filter-tabs {
 [data-theme="dark"] .footer-hours {
   border-top-color: var(--border-dark-subtle);
 }
+
+
+/* ============================================
+   IMAGE SHIMMER SKELETON & FADE-IN LOADER
+   Light (#F3EFF1 sweep) & Dark (#1E1A20 sweep)
+   ============================================ */
+@keyframes g1-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.hero-preview-thumb,
+.work-media.has-img,
+.lightbox-media-wrap {
+  position: relative;
+}
+
+.work-media.has-img:not(.media-loaded) {
+  min-height: 210px;
+}
+
+.lightbox-media-wrap.is-lightbox-img:not(.media-loaded) {
+  min-height: 280px;
+  width: 100%;
+}
+
+/* Shimmer surface overlay while image is loading */
+.hero-preview-thumb:not(.media-loaded)::before,
+.work-media.has-img:not(.media-loaded)::before,
+.lightbox-media-wrap.is-lightbox-img:not(.media-loaded)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-color: #F3EFF1;
+  background-image: linear-gradient(
+    115deg,
+    #F3EFF1 25%,
+    rgba(255, 255, 255, 0.85) 50%,
+    #F3EFF1 75%
+  );
+  background-size: 200% 100%;
+  animation: g1-shimmer 1.55s ease-in-out infinite;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .hero-preview-thumb:not(.media-loaded)::before,
+[data-theme="dark"] .work-media.has-img:not(.media-loaded)::before,
+[data-theme="dark"] .lightbox-media-wrap.is-lightbox-img:not(.media-loaded)::before {
+  background-color: #1E1A20;
+  background-image: linear-gradient(
+    115deg,
+    #1E1A20 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    #1E1A20 75%
+  );
+}
+
+/* Hide image until loaded, then smooth 0.4s fade-in */
+.hero-preview-thumb img,
+.work-media.has-img img,
+.lightbox-media-wrap.is-lightbox-img img {
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.45s var(--ease);
+}
+
+.hero-preview-thumb.media-loaded img,
+.work-media.has-img.media-loaded img,
+.lightbox-media-wrap.is-lightbox-img.media-loaded img {
+  opacity: 1;
+}
+
+/* ============================================
+   VIDEO DUAL-RING ORBITAL BUFFERING LOADER
+   Light (#771C38) & Dark (#E26D8E)
+   ============================================ */
+@keyframes g1-spin-cw {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes g1-spin-ccw {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes g1-pulse-core {
+  0%, 100% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.lightbox-video-container {
+  position: relative;
+  min-width: min(320px, 84vw);
+  min-height: 220px;
+}
+
+.video-buffer-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+[data-theme="dark"] .video-buffer-loader {
+  background-color: rgba(15, 13, 16, 0.36);
+}
+
+.video-tile-media.is-buffering .video-buffer-loader,
+.lightbox-video-container.is-buffering .video-buffer-loader {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Dim inline play overlay while buffering so spinner stays crisp */
+.video-tile-media.is-buffering .video-play-action {
+  opacity: 0.15;
+}
+
+.buffer-orb {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px rgba(119, 28, 56, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="dark"] .buffer-orb {
+  background-color: rgba(26, 23, 28, 0.90);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+}
+
+.buffer-ring-outer {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(119, 28, 56, 0.18);
+  border-top-color: var(--maroon);
+  border-right-color: var(--maroon);
+  animation: g1-spin-cw 0.95s linear infinite;
+}
+
+.buffer-ring-inner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-bottom-color: var(--maroon);
+  border-left-color: var(--maroon);
+  animation: g1-spin-ccw 0.75s linear infinite;
+}
+
+.buffer-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--maroon);
+  animation: g1-pulse-core 1.15s ease-in-out infinite;
+}
+
+[data-theme="dark"] .buffer-ring-outer {
+  border-color: rgba(226, 109, 142, 0.20);
+  border-top-color: #E26D8E;
+  border-right-color: #E26D8E;
+}
+
+[data-theme="dark"] .buffer-ring-inner {
+  border-bottom-color: #E26D8E;
+  border-left-color: #E26D8E;
+}
+
+[data-theme="dark"] .buffer-dot {
+  background-color: #E26D8E;
+}

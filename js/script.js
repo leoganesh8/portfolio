@@ -188,6 +188,79 @@ if (portfolioGrid) {
   window.addEventListener("resize", layoutMasonry);
 }
 
+// ===== Image shimmer skeleton loader & smooth fade-in =====
+function initImageLoaders() {
+  const trackedImages = document.querySelectorAll(".work-media img, .hero-preview-thumb img");
+
+  trackedImages.forEach((img) => {
+    const container = img.closest(".work-media, .hero-preview-thumb");
+    if (!container) return;
+
+    if (container.classList.contains("work-media")) {
+      container.classList.add("has-img");
+    }
+
+    if (img.complete && img.naturalWidth > 0) {
+      container.classList.add("media-loaded");
+    } else {
+      const markLoaded = () => {
+        container.classList.add("media-loaded");
+        if (typeof layoutMasonry === "function") {
+          layoutMasonry();
+        }
+      };
+      img.addEventListener("load", markLoaded, { once: true });
+      img.addEventListener("error", markLoaded, { once: true });
+    }
+  });
+}
+
+// ===== Video dual-ring buffering loader =====
+function ensureVideoBufferOverlay(container) {
+  if (!container || container.querySelector(".video-buffer-loader")) return;
+  const loader = document.createElement("div");
+  loader.className = "video-buffer-loader";
+  loader.setAttribute("aria-hidden", "true");
+  loader.innerHTML =
+    '<div class="buffer-orb">' +
+    '<span class="buffer-ring-outer"></span>' +
+    '<span class="buffer-ring-inner"></span>' +
+    '<span class="buffer-dot"></span>' +
+    "</div>";
+  container.appendChild(loader);
+}
+
+function bindVideoBufferEvents(vid, container) {
+  if (!vid || !container || vid.dataset.bufferBound === "true") return;
+  vid.dataset.bufferBound = "true";
+  ensureVideoBufferOverlay(container);
+
+  const showBuffer = () => container.classList.add("is-buffering");
+  const hideBuffer = () => container.classList.remove("is-buffering");
+
+  vid.addEventListener("loadstart", showBuffer);
+  vid.addEventListener("waiting", showBuffer);
+  vid.addEventListener("stalled", showBuffer);
+
+  vid.addEventListener("canplay", hideBuffer);
+  vid.addEventListener("playing", hideBuffer);
+  vid.addEventListener("loadeddata", hideBuffer);
+  vid.addEventListener("error", hideBuffer);
+  vid.addEventListener("pause", hideBuffer);
+  vid.addEventListener("ended", hideBuffer);
+
+  if (vid.readyState >= 2) {
+    hideBuffer();
+  }
+}
+
+initImageLoaders();
+
+document.querySelectorAll(".video-tile-media video").forEach((vid) => {
+  const container = vid.closest(".video-tile-media");
+  if (container) bindVideoBufferEvents(vid, container);
+});
+
 // ===== Lazy-load videos only near viewport or active filter =====
 const lazyVideos = Array.from(document.querySelectorAll("video[data-src]"));
 
@@ -299,14 +372,34 @@ if (lightbox) {
     if (!item) return;
 
     if (item.type === "video") {
+      lightboxMediaWrap.classList.remove("is-lightbox-img", "media-loaded");
       lightboxMediaWrap.innerHTML = `
-      <div class="lightbox-video-container">
+      <div class="lightbox-video-container is-buffering">
         <video src="${item.src}" controls controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture autoplay playsinline></video>
       </div>`;
-    const lbVid = lightboxMediaWrap.querySelector("video");
-    lbVid?.addEventListener("contextmenu", (e) => e.preventDefault());
+      const lbContainer = lightboxMediaWrap.querySelector(".lightbox-video-container");
+      const lbVid = lightboxMediaWrap.querySelector("video");
+      if (lbVid && lbContainer) {
+        bindVideoBufferEvents(lbVid, lbContainer);
+        if (lbVid.readyState < 2) {
+          lbContainer.classList.add("is-buffering");
+        }
+        lbVid.addEventListener("contextmenu", (e) => e.preventDefault());
+      }
     } else {
+      lightboxMediaWrap.classList.add("is-lightbox-img");
+      lightboxMediaWrap.classList.remove("media-loaded");
       lightboxMediaWrap.innerHTML = `<img src="${item.src}" alt="${item.alt || ""}">`;
+      const lbImg = lightboxMediaWrap.querySelector("img");
+      if (lbImg) {
+        if (lbImg.complete && lbImg.naturalWidth > 0) {
+          lightboxMediaWrap.classList.add("media-loaded");
+        } else {
+          const onImgReady = () => lightboxMediaWrap.classList.add("media-loaded");
+          lbImg.addEventListener("load", onImgReady, { once: true });
+          lbImg.addEventListener("error", onImgReady, { once: true });
+        }
+      }
     }
 
     const multi = galleryItems.length > 1;
@@ -347,6 +440,7 @@ if (lightbox) {
   function closeLightbox() {
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
+    lightboxMediaWrap.classList.remove("is-lightbox-img", "media-loaded");
     lightboxMediaWrap.innerHTML = "";
     document.body.style.overflow = "";
   }
