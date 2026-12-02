@@ -1,3 +1,37 @@
+// ===== Light / Dark Mode toggle with localStorage persistence =====
+const themeToggleBtn = document.getElementById("theme-toggle");
+
+function syncThemeToggleUI(isDark) {
+  if (!themeToggleBtn) return;
+  themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+  themeToggleBtn.setAttribute(
+    "title",
+    isDark ? "Switch to Light Mode" : "Switch to Dark Mode"
+  );
+}
+
+syncThemeToggleUI(document.documentElement.getAttribute("data-theme") === "dark");
+
+requestAnimationFrame(() => {
+  document.documentElement.classList.add("theme-ready");
+});
+
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener("click", () => {
+    const isCurrentlyDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const nextTheme = isCurrentlyDark ? "light" : "dark";
+    if (nextTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    try {
+      localStorage.setItem("g1_theme", nextTheme);
+    } catch (e) {}
+    syncThemeToggleUI(nextTheme === "dark");
+  });
+}
+
 // ===== Navbar scroll elevation =====
 const mainNav = document.querySelector(".nav");
 if (mainNav) {
