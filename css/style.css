@@ -1817,6 +1817,52 @@ button {
   margin-bottom: 20px;
 }
 
+.seo-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.seo-metric-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: var(--white-08);
+  border: 1px solid var(--white-22);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.seo-metric-box strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--white);
+}
+
+.seo-metric-box span {
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--white-92);
+}
+
+.case-cta-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.case-footnote {
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--white-85);
+  margin: 0;
+}
+
 .crm-metric-pill {
   display: inline-flex;
   align-items: center;
@@ -2384,6 +2430,45 @@ button {
   color: var(--white);
   border-color: var(--maroon);
   font-weight: 600;
+}
+
+.seo-subareas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.seo-subareas li {
+  padding: 12px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--maroon-14);
+  background-color: var(--offwhite);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.seo-subareas strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--maroon);
+}
+
+.seo-subareas span {
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.48;
+  color: var(--charcoal-muted);
+}
+
+@media (max-width: 600px) {
+  .seo-subareas {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Featured B2B CRM Service Card */
@@ -3593,6 +3678,19 @@ html.theme-ready .filter-tabs {
   background-color: var(--maroon);
   border-color: var(--maroon);
   color: var(--white);
+}
+
+[data-theme="dark"] .seo-subareas li {
+  background-color: var(--bg-dark-canvas);
+  border-color: var(--border-dark-subtle);
+}
+
+[data-theme="dark"] .seo-subareas strong {
+  color: var(--accent-dark-rose);
+}
+
+[data-theme="dark"] .seo-subareas span {
+  color: var(--text-dark-muted);
 }
 
 [data-theme="dark"] .skill-category.featured-service {
