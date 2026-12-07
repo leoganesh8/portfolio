@@ -184,6 +184,14 @@ if (portfolioGrid) {
       }, { once: true });
     }
   });
+  if ("ResizeObserver" in window) {
+    let resizeRaf = null;
+    const cardObserver = new ResizeObserver(() => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(layoutMasonry);
+    });
+    portfolioCards.forEach((card) => cardObserver.observe(card));
+  }
   window.addEventListener("load", layoutMasonry);
   window.addEventListener("resize", layoutMasonry);
 }
@@ -314,41 +322,138 @@ if (lazyVideos.length) {
   }
 }
 
-// ===== Portfolio page: filter tabs =====
+// ===== Portfolio page: curated filter tabs, "See More Work", & mobile scroll cues =====
 const filterTabs = document.querySelectorAll(".filter-tab");
+const filterBarWrap = document.getElementById("filter-bar-wrap");
+const filterTabsTrack = document.querySelector(".filter-tabs");
+const filterScrollStage = document.querySelector(".filter-scroll-stage");
+const filterScrollPrev = document.querySelector(".filter-scroll-prev");
+const filterScrollNext = document.querySelector(".filter-scroll-next");
+const portfolioMoreWrap = document.getElementById("portfolio-more-wrap");
+const seeMoreBtn = document.getElementById("btn-see-more");
+const seeMoreCount = seeMoreBtn?.querySelector(".see-more-count");
+
+if (filterTabsTrack && filterScrollStage && filterScrollPrev && filterScrollNext) {
+  const updateFilterScrollCues = () => {
+    const overflow = filterTabsTrack.scrollWidth - filterTabsTrack.clientWidth;
+    const hasOverflow = overflow > 2;
+    if (filterBarWrap) {
+      filterBarWrap.classList.toggle("has-overflow", hasOverflow);
+    }
+    if (!hasOverflow) {
+      filterScrollStage.classList.remove("can-scroll-left", "can-scroll-right");
+      filterScrollPrev.hidden = true;
+      filterScrollNext.hidden = true;
+      return;
+    }
+    const canLeft = filterTabsTrack.scrollLeft > 4;
+    const canRight = filterTabsTrack.scrollLeft + filterTabsTrack.clientWidth < filterTabsTrack.scrollWidth - 4;
+    filterScrollStage.classList.toggle("can-scroll-left", canLeft);
+    filterScrollStage.classList.toggle("can-scroll-right", canRight);
+    filterScrollPrev.hidden = !canLeft;
+    filterScrollNext.hidden = !canRight;
+  };
+
+  filterTabsTrack.addEventListener(
+    "scroll",
+    () => {
+      if (filterTabsTrack.scrollLeft > 8 && filterBarWrap) {
+        filterBarWrap.classList.add("has-scrolled");
+      }
+      updateFilterScrollCues();
+    },
+    { passive: true }
+  );
+
+  filterScrollNext.addEventListener("click", () => {
+    if (filterBarWrap) filterBarWrap.classList.add("has-scrolled");
+    filterTabsTrack.scrollBy({ left: 180, behavior: "smooth" });
+  });
+
+  filterScrollPrev.addEventListener("click", () => {
+    filterTabsTrack.scrollBy({ left: -180, behavior: "smooth" });
+  });
+
+  window.addEventListener("resize", updateFilterScrollCues);
+  window.addEventListener("load", updateFilterScrollCues);
+  requestAnimationFrame(updateFilterScrollCues);
+}
 
 if (filterTabs.length) {
-  portfolioCards.forEach((card, i) => {
-    setTimeout(() => card.classList.add("shown"), Math.min(i * 35, 350));
-  });
-  layoutMasonry();
+  const INITIAL_WORK_LIMIT = 9;
+  const WORK_LOAD_STEP = 12;
+  let activeFilter = "all";
+  let visibleLimit = INITIAL_WORK_LIMIT;
+
+  const applyPortfolioFilter = (preserveShown = false) => {
+    let matchIndex = 0;
+    let totalMatches = 0;
+    let newlyRevealedIndex = 0;
+
+    portfolioCards.forEach((card) => {
+      const matches = activeFilter === "all" || card.dataset.category === activeFilter;
+      if (!matches) {
+        card.classList.remove("shown");
+        card.classList.add("hidden-card");
+        return;
+      }
+
+      totalMatches += 1;
+      const shouldShow = matchIndex < visibleLimit;
+      matchIndex += 1;
+
+      if (shouldShow) {
+        const wasHidden = card.classList.contains("hidden-card");
+        card.classList.remove("hidden-card");
+
+        if (!preserveShown || wasHidden) {
+          card.classList.remove("shown");
+          const delay = Math.min(newlyRevealedIndex * 35, 280);
+          newlyRevealedIndex += 1;
+          setTimeout(() => card.classList.add("shown"), delay);
+        }
+      } else {
+        card.classList.remove("shown");
+        card.classList.add("hidden-card");
+      }
+    });
+
+    if (portfolioMoreWrap) {
+      const remaining = Math.max(0, totalMatches - visibleLimit);
+      portfolioMoreWrap.hidden = remaining <= 0;
+      if (seeMoreCount) {
+        seeMoreCount.textContent = remaining > 0 ? `+${remaining} more` : "";
+      }
+    }
+
+    requestAnimationFrame(() => {
+      layoutMasonry();
+      checkVisibleVideos();
+    });
+  };
+
+  applyPortfolioFilter(false);
 
   filterTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       filterTabs.forEach((t) => t.classList.remove("active"));
       tab.classList.add("active");
-      const filter = tab.dataset.filter;
+      activeFilter = tab.dataset.filter;
+      visibleLimit = INITIAL_WORK_LIMIT;
+      applyPortfolioFilter(false);
 
-      let visibleIndex = 0;
-      portfolioCards.forEach((card) => {
-        const matches = filter === "all" || card.dataset.category === filter;
-        if (matches) {
-          card.classList.remove("hidden-card", "shown");
-          const delay = Math.min(visibleIndex * 35, 280);
-          visibleIndex += 1;
-          setTimeout(() => card.classList.add("shown"), delay);
-        } else {
-          card.classList.remove("shown");
-          card.classList.add("hidden-card");
-        }
-      });
-
-      requestAnimationFrame(() => {
-        layoutMasonry();
-        checkVisibleVideos();
-      });
+      if (filterTabsTrack && filterTabsTrack.scrollWidth > filterTabsTrack.clientWidth + 2) {
+        tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
     });
   });
+
+  if (seeMoreBtn) {
+    seeMoreBtn.addEventListener("click", () => {
+      visibleLimit += WORK_LOAD_STEP;
+      applyPortfolioFilter(true);
+    });
+  }
 }
 
 // ===== Lightbox (supports single images, multi-image galleries, and video preview) =====
