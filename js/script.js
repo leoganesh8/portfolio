@@ -385,13 +385,19 @@ if (filterTabsTrack && filterScrollStage && filterScrollPrev && filterScrollNext
     { passive: true }
   );
 
-  filterScrollNext.addEventListener("click", () => {
+  filterScrollNext.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
     if (filterBarWrap) filterBarWrap.classList.add("has-scrolled");
-    filterTabsTrack.scrollBy({ left: 180, behavior: "smooth" });
+    filterTabsTrack.scrollBy({ left: 220, behavior: "smooth" });
+    setTimeout(updateFilterScrollCues, 380);
   });
 
-  filterScrollPrev.addEventListener("click", () => {
-    filterTabsTrack.scrollBy({ left: -180, behavior: "smooth" });
+  filterScrollPrev.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    filterTabsTrack.scrollBy({ left: -220, behavior: "smooth" });
+    setTimeout(updateFilterScrollCues, 380);
   });
 
   window.addEventListener("resize", updateFilterScrollCues);

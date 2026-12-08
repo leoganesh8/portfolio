@@ -1432,9 +1432,7 @@ button {
   }
   .filter-bar-wrap.has-scrolled .filter-swipe-hint {
     opacity: 0;
-    max-height: 0;
-    margin-bottom: 0;
-    overflow: hidden;
+    visibility: hidden;
     pointer-events: none;
   }
   .filter-scroll-stage {
@@ -1450,7 +1448,7 @@ button {
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.25s var(--ease);
-    z-index: 2;
+    z-index: 4;
   }
   .filter-scroll-stage::before {
     left: 1px;
@@ -1472,7 +1470,9 @@ button {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    z-index: 3;
+    z-index: 10;
+    pointer-events: auto;
+    touch-action: manipulation;
     width: 30px;
     height: 30px;
     border-radius: 50%;
@@ -1490,6 +1490,9 @@ button {
     box-shadow: 0 2px 8px rgba(119, 28, 56, 0.14);
     transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
   }
+  .filter-scroll-btn > * {
+    pointer-events: none;
+  }
   .filter-scroll-btn[hidden] {
     display: none !important;
   }
@@ -1505,6 +1508,8 @@ button {
     right: 6px;
   }
   .filter-tabs {
+    position: relative;
+    z-index: 1;
     flex-wrap: nowrap;
     justify-content: flex-start;
     overflow-x: auto;
