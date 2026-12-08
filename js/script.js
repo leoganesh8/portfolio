@@ -75,8 +75,17 @@ if (navToggle && mobileMenu) {
   });
 }
 
-// ===== Single-trigger scroll reveal =====
+// ===== Blur-to-Sharp Single-Trigger Scroll Reveal =====
 const revealEls = document.querySelectorAll(".reveal");
+
+function triggerAboveFoldReveals() {
+  revealEls.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.96) {
+      el.classList.add("in-view");
+    }
+  });
+}
 
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver(
@@ -88,12 +97,23 @@ if ("IntersectionObserver" in window) {
         }
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
   );
 
   revealEls.forEach((el) => revealObserver.observe(el));
+  requestAnimationFrame(triggerAboveFoldReveals);
 } else {
   revealEls.forEach((el) => el.classList.add("in-view"));
+}
+
+// ===== Desktop Navbar Dropdown keyboard Escape & accessibility =====
+const navDropdownWrap = document.querySelector(".nav-dropdown-wrap");
+if (navDropdownWrap) {
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navDropdownWrap.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+  });
 }
 
 // ===== Animated stat counters (trigger once) =====
@@ -674,3 +694,88 @@ document.addEventListener("contextmenu", (e) => {
 document.querySelectorAll("img, video").forEach((el) => {
   el.addEventListener("dragstart", (e) => e.preventDefault());
 });
+
+
+// ===== Minimalist Project Brief Form -> Formatted WhatsApp & Email =====
+const briefForm = document.getElementById("brief-form");
+if (briefForm) {
+  const briefError = document.getElementById("brief-error");
+  const briefEmailFallback = document.getElementById("brief-email-fallback");
+
+  // Optional query-param service preselection (?service=...)
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const serviceParam = params.get("service");
+    if (serviceParam) {
+      briefForm.querySelectorAll('input[name="brief_service"]').forEach((cb) => {
+        if (cb.value.toLowerCase().includes(serviceParam.toLowerCase())) {
+          cb.checked = true;
+        }
+      });
+    }
+  } catch (e) {}
+
+  function buildBriefPayload() {
+    const name = (document.getElementById("brief-name")?.value || "").trim();
+    const email = (document.getElementById("brief-email")?.value || "").trim();
+    const whatsapp = (document.getElementById("brief-whatsapp")?.value || "").trim();
+    const company = (document.getElementById("brief-company")?.value || "").trim();
+    const details = (document.getElementById("brief-details")?.value || "").trim();
+
+    const services = Array.from(
+      briefForm.querySelectorAll('input[name="brief_service"]:checked')
+    ).map((el) => el.value);
+
+    const budgetEl = briefForm.querySelector('input[name="brief_budget"]:checked');
+    const budget = budgetEl ? budgetEl.value : "";
+
+    const lines = [
+      "Hi G1 Growth, here is my project brief:",
+      "",
+      `Name: ${name || "-"}`,
+      `Brand / Company: ${company || "-"}`,
+      `Email: ${email || "-"}`,
+      `WhatsApp: ${whatsapp || "-"}`,
+      `Services Interested In: ${services.length ? services.join(", ") : "General Inquiry"}`,
+      `Budget Range: ${budget || "Not specified"}`,
+      "",
+      `Project Details: ${details || "Looking to discuss growth & execution."}`
+    ];
+
+    return { name, message: lines.join("\n") };
+  }
+
+  function syncEmailFallback() {
+    if (!briefEmailFallback) return;
+    const { name, message } = buildBriefPayload();
+    const subject = name ? `Project Brief from ${name} — G1 Growth` : "Project Brief — G1 Growth";
+    briefEmailFallback.href =
+      `mailto:ganeshvarma.work@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+  }
+
+  briefForm.addEventListener("input", syncEmailFallback);
+  briefForm.addEventListener("change", syncEmailFallback);
+  syncEmailFallback();
+
+  briefForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const { name, message } = buildBriefPayload();
+    if (!name) {
+      if (briefError) {
+        briefError.textContent = "Please enter your name so we know who to address.";
+        briefError.hidden = false;
+      }
+      document.getElementById("brief-name")?.focus();
+      return;
+    }
+
+    if (briefError) {
+      briefError.textContent = "";
+      briefError.hidden = true;
+    }
+
+    syncEmailFallback();
+    const waUrl = `https://wa.me/918849010733?text=${encodeURIComponent(message)}`;
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+  });
+}

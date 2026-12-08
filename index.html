@@ -92,7 +92,68 @@
       <li><a href="index.html" class="active" aria-current="page">Home</a></li>
       <li><a href="work.html">Work</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="skills.html">Services</a></li>
+      <li class="nav-dropdown-wrap">
+        <a href="skills.html">
+          Services
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <div class="nav-dropdown" role="menu" aria-label="Services">
+          <a href="skills.html#creatives" class="nav-dd-item" role="menuitem">
+            <span class="nav-dd-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </span>
+            <span class="nav-dd-text">
+              <strong>Ad Creatives &amp; Banners</strong>
+              <span>Storefront hero banners, PDP graphics &amp; carousels</span>
+            </span>
+          </a>
+          <a href="skills.html#ai-reels" class="nav-dd-item" role="menuitem">
+            <span class="nav-dd-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+            </span>
+            <span class="nav-dd-text">
+              <strong>AI Visuals &amp; Reels</strong>
+              <span>AI fashion lookbooks, video ads &amp; short-form edits</span>
+            </span>
+          </a>
+          <a href="skills.html#seo" class="nav-dd-item" role="menuitem">
+            <span class="nav-dd-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <span class="nav-dd-text">
+              <strong>Full-Stack SEO &amp; Blogs</strong>
+              <span>350+ Shopify SKUs, 170+ URL audits &amp; 30+ SEO blogs</span>
+            </span>
+          </a>
+          <a href="skills.html#ads" class="nav-dd-item" role="menuitem">
+            <span class="nav-dd-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 20 3l-4 18-6-8-7-2Z"/></svg>
+            </span>
+            <span class="nav-dd-text">
+              <strong>Meta &amp; Google Ads</strong>
+              <span>Full-funnel acquisition, targeting &amp; creative testing</span>
+            </span>
+          </a>
+          <a href="skills.html#crm-automation" class="nav-dd-item" role="menuitem">
+            <span class="nav-dd-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+            </span>
+            <span class="nav-dd-text">
+              <strong>B2B Zoho CRM Automation</strong>
+              <span>2,000+ leads pipeline, dedup &amp; RBAC governance</span>
+            </span>
+          </a>
+          <a href="skills.html" class="nav-dd-item nav-dd-all" role="menuitem">
+            <span class="nav-dd-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+            <span class="nav-dd-text">
+              <strong>Explore All Services</strong>
+              <span>End-to-end growth &amp; creative execution</span>
+            </span>
+          </a>
+        </div>
+      </li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
     <div class="nav-actions">
@@ -133,188 +194,217 @@
 </div>
 
 <main>
-  <!-- ============ HERO (Light Canvas) ============ -->
-  <header class="band-light hero-band">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow-tag"><span class="dot"></span> Growth Partner for D2C &amp; B2B Brands</span>
-        <h1>Conversion-focused design, AI creatives, Shopify SEO &amp; Ads — built to scale brands.</h1>
-        <p class="hero-tagline">G1 Growth is a Digital Growth &amp; Creative Services partner delivering end-to-end execution: high-converting banners, AI product visuals, scroll-stopping Reels, 350+ SKU Shopify SEO, and Meta &amp; Google Ads campaigns.</p>
-        <div class="hero-actions">
-          <a href="work.html" class="btn-primary">Explore Our Work</a>
-          <a href="contact.html" class="btn-ghost">Get a Custom Quote</a>
-        </div>
+  <!-- ============ 1. AIRY CENTERED AGENCY HERO ============ -->
+  <header class="hero-framer">
+    <div class="wrap">
+      <span class="pill-kicker reveal"><span class="dot"></span> Digital Growth &amp; Creative Agency &middot; Surat, India</span>
+      <h1 class="reveal" style="--delay: 80ms">Your brand deserves <span class="accent-word">growth</span>, not just creatives.</h1>
+      <p class="hero-framer-sub reveal" style="--delay: 140ms">One dedicated partner for conversion-focused design, AI product visuals, full-stack Shopify SEO, Meta &amp; Google Ads, and B2B Zoho CRM automation.</p>
+
+      <div class="hero-framer-actions reveal" style="--delay: 200ms">
+        <a href="contact.html" class="btn-primary">Get a Free Brand Audit</a>
+        <a href="work.html" class="btn-ghost">See What We've Done</a>
       </div>
 
-      <aside class="hero-showcase" aria-label="Featured Agency Impact">
-        <div class="hero-showcase-head">
-          <span class="hero-showcase-kicker">Featured Agency Impact</span>
-          <span class="hero-showcase-pill">D2C &amp; B2B Growth</span>
+      <div class="hero-trust-strip reveal" style="--delay: 260ms">
+        <span class="hero-trust-label">Backed by 1+ year of hands-on execution across D2C &amp; B2B brands</span>
+        <div class="hero-trust-pills">
+          <span class="trust-metric-pill"><strong>2,000+</strong> B2B CRM Leads Automated</span>
+          <span class="trust-metric-pill"><strong>350+</strong> Shopify SKUs Optimized</span>
+          <span class="trust-metric-pill"><strong>170+</strong> Blogs Audited &amp; <strong>30+</strong> Written</span>
+          <span class="trust-metric-pill"><strong>50+</strong> Ad Banners &amp; Reels Shipped</span>
         </div>
-
-        <div class="hero-preview-pair">
-          <a href="work.html" class="hero-preview-tile">
-            <div class="hero-preview-thumb">
-              <img src="images/Cambio period care website banner.jpg" alt="Cambio Period Care storefront banner" decoding="async" />
-            </div>
-            <div class="hero-preview-caption">
-              <strong>Cambio Period Care</strong>
-              <span>Storefront Banner Design</span>
-            </div>
-          </a>
-
-          <a href="work.html" class="hero-preview-tile">
-            <div class="hero-preview-thumb">
-              <img src="images/green-lehenga-1.jpg" alt="AI-generated luxury lehenga product visual" decoding="async" />
-            </div>
-            <div class="hero-preview-caption">
-              <strong>AI Fashion Studio</strong>
-              <span>Product Lookbook Visuals</span>
-            </div>
-          </a>
-        </div>
-
-        <div class="hero-proof-bar">
-          <div class="hero-proof-item">
-            <span class="hero-proof-num">2,000+</span>
-            <span class="hero-proof-label">B2B CRM Leads Automated (Zoho)</span>
-          </div>
-          <div class="hero-proof-item">
-            <span class="hero-proof-num">350+</span>
-            <span class="hero-proof-label">Shopify SKUs SEO-Optimized</span>
-          </div>
-          <div class="hero-proof-item">
-            <span class="hero-proof-num">50+</span>
-            <span class="hero-proof-label">Ad Banners, AI Visuals &amp; Reels</span>
-          </div>
-        </div>
-
-        <a href="work.html" class="hero-showcase-foot">
-          <span>Explore Vishal Traders CRM &amp; Creative Archive</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
-      </aside>
+      </div>
     </div>
   </header>
 
-  <!-- ============ STATS (Deep Maroon Band) ============ -->
-  <section class="band-dark stats-band" aria-label="Key metrics">
+  <!-- ============ 2. ASYMMETRIC 3+2 SOFT BENTO SERVICES OVERVIEW ============ -->
+  <section class="bento-section" id="services-overview">
     <div class="wrap">
-      <div class="stats reveal">
-        <div class="stat-item">
-          <div class="stat-num" data-count="25" data-suffix="+">0</div>
-          <div class="stat-label">High-converting reels &amp; creatives monthly</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num" data-count="350" data-suffix="+">0</div>
-          <div class="stat-label">Shopify product listings SEO-optimized</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num" data-count="50" data-suffix="+">0</div>
-          <div class="stat-label">Banners, carousels &amp; AI campaigns shipped</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num" data-count="100" data-suffix="%">0</div>
-          <div class="stat-label">End-to-end execution from brief to scale</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SERVICES TEASER (Light Editorial Index) ============ -->
-  <section class="band-light section-band" id="skills">
-    <div class="wrap editorial-split">
-      <div class="editorial-lead reveal">
-        <span class="section-kicker">What We Deliver</span>
-        <h2>One integrated growth engine, built for measurable revenue.</h2>
-        <p>From conversion-focused storefronts and AI video ads to Shopify SEO and paid acquisition — every creative and campaign works together as a unified growth system.</p>
-        <div class="lead-action">
-          <a href="skills.html" class="text-link">Explore services &amp; packages &rarr;</a>
-        </div>
+      <div class="section-head section-head-centered reveal">
+        <span class="section-kicker">What We Do</span>
+        <h2>Full-stack growth under one roof.</h2>
+        <p>Every asset, keyword, and ad system is crafted together so your creative, organic search, and sales pipeline compound into revenue.</p>
       </div>
 
-      <div class="discipline-list reveal">
-        <article class="discipline-row">
-          <span class="discipline-num">01</span>
-          <div class="discipline-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+      <div class="bento-grid-asymmetric">
+        <article class="bento-card reveal" style="--delay: 0ms">
+          <div class="bento-card-top">
+            <div class="bento-icon-wrap">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              </div>
+              <span class="bento-tag">01 &middot; Design</span>
+            </div>
+            <h3>E-commerce &amp; Ad Creatives</h3>
+            <p>Conversion-first hero banners, product feature infographics, and scroll-stopping Instagram carousels built to lift storefront CTR.</p>
           </div>
-          <div class="discipline-body">
-            <h3>E-commerce &amp; Social Media Design</h3>
-            <p>Conversion-focused website banners, product infographics, and scroll-stopping Instagram carousels.</p>
-          </div>
-        </article>
-
-        <article class="discipline-row">
-          <span class="discipline-num">02</span>
-          <div class="discipline-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1L12 3z"/></svg>
-          </div>
-          <div class="discipline-body">
-            <h3>AI Product Visuals &amp; AI Video Ads</h3>
-            <p>Studio-grade AI fashion lookbooks, model variations, and dynamic ad creatives ready to test fast.</p>
+          <div class="bento-card-foot">
+            <a href="skills.html#creatives" class="bento-pill-link">Read more &rarr;</a>
           </div>
         </article>
 
-        <article class="discipline-row">
-          <span class="discipline-num">03</span>
-          <div class="discipline-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+        <article class="bento-card reveal" style="--delay: 70ms">
+          <div class="bento-card-top">
+            <div class="bento-icon-wrap">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+              </div>
+              <span class="bento-tag">02 &middot; Motion &amp; AI</span>
+            </div>
+            <h3>AI Visuals &amp; Reels</h3>
+            <p>Studio-grade AI fashion lookbooks, product video ads, and high-retention short-form Reels ready for rapid social and Meta testing.</p>
           </div>
-          <div class="discipline-body">
-            <h3>Short-Form Video &amp; Reels Editing</h3>
-            <p>Hook-first vertical storytelling, dynamic pacing, and product reels engineered for retention.</p>
-          </div>
-        </article>
-
-        <article class="discipline-row">
-          <span class="discipline-num">04</span>
-          <div class="discipline-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          </div>
-          <div class="discipline-body">
-            <h3>E-commerce &amp; Shopify SEO</h3>
-            <p>350+ product listings experience — keyword-engineered titles, descriptions, CSV bulk optimization, and Local SEO.</p>
+          <div class="bento-card-foot">
+            <a href="skills.html#ai-reels" class="bento-pill-link">Read more &rarr;</a>
           </div>
         </article>
 
-        <article class="discipline-row">
-          <span class="discipline-num">05</span>
-          <div class="discipline-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 20 3l-4 18-6-8-7-2Z"/></svg>
+        <article class="bento-card reveal" style="--delay: 140ms">
+          <div class="bento-card-top">
+            <div class="bento-icon-wrap">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              </div>
+              <span class="bento-tag">03 &middot; Organic</span>
+            </div>
+            <h3>Full-Stack SEO &amp; Blogs</h3>
+            <p>GSC + GA4 blog audits across 170+ URLs, 30+ E-E-A-T SEO blogs with custom visuals, 301 cannibalization fixes &amp; 350+ Shopify SKUs.</p>
           </div>
-          <div class="discipline-body">
+          <div class="bento-card-foot">
+            <a href="skills.html#seo" class="bento-pill-link">Read more &rarr;</a>
+          </div>
+        </article>
+
+        <article class="bento-card bento-wide reveal" style="--delay: 60ms">
+          <div class="bento-card-top">
+            <div class="bento-icon-wrap">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 20 3l-4 18-6-8-7-2Z"/></svg>
+              </div>
+              <span class="bento-tag">04 &middot; Paid Growth</span>
+            </div>
             <h3>Meta &amp; Google Ads Management</h3>
-            <p>Full-funnel campaign architecture, precision audience targeting, and ROI-driven creative iteration.</p>
+            <p>Structured full-funnel campaigns, audience segmentation, conversion tracking hygiene, and weekly creative iteration engineered to turn ad spend into predictable revenue.</p>
+          </div>
+          <div class="bento-card-foot">
+            <a href="skills.html#ads" class="bento-pill-link">Read more &rarr;</a>
           </div>
         </article>
 
-        <article class="discipline-row">
-          <span class="discipline-num">06</span>
-          <div class="discipline-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+        <article class="bento-card bento-wide bento-highlight reveal" style="--delay: 130ms">
+          <div class="bento-card-top">
+            <div class="bento-icon-wrap">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+              </div>
+              <span class="bento-tag">05 &middot; B2B Systems</span>
+            </div>
+            <h3>B2B Zoho CRM &amp; Workflow Automation</h3>
+            <p>Transform scattered Excel &amp; WhatsApp vendor leads into a custom multi-stage Zoho CRM pipeline with duplicate validation, role-based access (RBAC), and team SOPs.</p>
           </div>
-          <div class="discipline-body">
-            <h3>CRM Setup &amp; Sales Workflow Automation</h3>
-            <p>WhatsApp &amp; Excel leads migrated to a centralized Zoho CRM with custom pipelines, RBAC governance, and team SOPs.</p>
+          <div class="bento-card-foot">
+            <a href="skills.html#crm-automation" class="bento-pill-link">Read more &rarr;</a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ FEATURED WORK (Light Uncropped Editorial Row) ============ -->
-  <section class="band-light section-band featured-section" id="featured">
+  <!-- ============ 3. DARK CONTRAST ANCHOR BAND ============ -->
+  <section class="band-contrast" aria-label="Why G1 Growth">
+    <div class="wrap contrast-split">
+      <div class="contrast-lead reveal">
+        <span class="section-kicker">Why G1 Growth</span>
+        <h2>Why do brands choose G1 Growth?</h2>
+        <p>One partner for creatives, SEO, ads &amp; CRM. Zero vendor chaos — direct execution from strategy to shipping live assets.</p>
+        <div class="contrast-actions">
+          <a href="work.html" class="btn-primary">Explore Case Studies</a>
+          <a href="contact.html" class="btn-ghost">Let's Get the Brief</a>
+        </div>
+      </div>
+
+      <div class="contrast-stats-grid reveal" style="--delay: 100ms">
+        <div class="contrast-stat-card">
+          <div class="stat-num" data-count="350" data-suffix="+">0</div>
+          <div class="stat-desc">Shopify SKUs SEO-optimized with structured copy &amp; alt tags</div>
+        </div>
+        <div class="contrast-stat-card">
+          <div class="stat-num" data-count="170" data-suffix="+">0</div>
+          <div class="stat-desc">Live blog URLs audited + 30+ SEO articles written with visuals</div>
+        </div>
+        <div class="contrast-stat-card">
+          <div class="stat-num" data-count="2000" data-suffix="+">0</div>
+          <div class="stat-desc">B2B vendor leads migrated &amp; automated in Zoho CRM</div>
+        </div>
+        <div class="contrast-stat-card">
+          <div class="stat-num" data-count="50" data-suffix="+">0</div>
+          <div class="stat-desc">Conversion banners, Reels &amp; AI campaigns shipped</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. STICKY 2-COLUMN "HOW IT WORKS" ============ -->
+  <section class="process-section" id="how-it-works">
+    <div class="wrap process-grid">
+      <div class="process-sticky reveal">
+        <span class="pill-kicker">How it works</span>
+        <h2>We don't guess. We don't rush. We build it right.</h2>
+        <p>Every engagement follows a transparent three-step workflow designed to eliminate guesswork and ship high-converting execution fast.</p>
+        <div class="process-cta-wrap">
+          <a href="contact.html" class="btn-primary">Start With a Free Audit</a>
+        </div>
+      </div>
+
+      <div class="process-steps">
+        <article class="process-step-card reveal" style="--delay: 0ms">
+          <span class="process-step-num">01. Audit &amp; Scope</span>
+          <h3>Pinpoint what's costing you growth</h3>
+          <p>We review your live storefront, creative pipeline, Search Console &amp; GA4 blog data, or Excel/WhatsApp lead workflow to isolate immediate conversion gaps before writing a single brief.</p>
+        </article>
+
+        <article class="process-step-card reveal" style="--delay: 90ms">
+          <span class="process-step-num">02. Deep Dive &amp; Strategy</span>
+          <h3>Align creative, search &amp; pipeline architecture</h3>
+          <p>We structure priority URL fixes, keyword &amp; PAA gaps, ad hook angles, visual brand guidelines, or custom Zoho CRM pipeline stages so every deliverable drives measurable traction.</p>
+        </article>
+
+        <article class="process-step-card reveal" style="--delay: 180ms">
+          <span class="process-step-num">03. Execute &amp; Scale</span>
+          <h3>Ship production assets &amp; optimize weekly</h3>
+          <p>We deliver ready-to-launch Shopify banners, AI lookbooks, Reels, SEO blogs with custom infographics, live Meta/Google ads, or trained CRM workflows — refining continuously on data.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. SELECTED PROOF SNAPSHOT ============ -->
+  <section class="band-soft section-band featured-section" id="featured">
     <div class="wrap">
       <div class="section-header-row reveal">
         <div class="section-head">
           <span class="section-kicker">Featured Client Work</span>
-          <h2>Conversion-focused creatives built for real brands.</h2>
+          <h2>Proven craft across D2C &amp; B2B.</h2>
         </div>
-        <a href="work.html" class="btn-ghost">View Full Portfolio</a>
+        <a href="work.html" class="btn-ghost">View Full Archive</a>
       </div>
 
       <div class="featured-grid reveal">
+        <article class="work-card" data-lightbox="true">
+          <div class="work-media">
+            <img src="images/Cambio period care website banner.jpg" alt="Cambio period care website banner" loading="lazy" decoding="async" />
+          </div>
+          <div class="work-meta">
+            <div class="work-meta-top">
+              <span class="work-tag">Storefront Design</span>
+              <span class="work-open-hint">Preview &nearr;</span>
+            </div>
+            <h4>Cambio Period Care — Hero Banner</h4>
+            <p>D2C conversion banner &amp; SEO overhaul</p>
+          </div>
+        </article>
+
         <article class="work-card" data-lightbox="true">
           <div class="work-media">
             <img src="images/work-navratri-banner.jpg" alt="Navratri Sale website banner" loading="lazy" decoding="async" />
@@ -325,20 +415,6 @@
               <span class="work-open-hint">Preview &nearr;</span>
             </div>
             <h4>Navratri Grand Sale Banner</h4>
-            <p>Conversion-focused design &middot; Canva</p>
-          </div>
-        </article>
-
-        <article class="work-card" data-lightbox="true">
-          <div class="work-media">
-            <img src="images/work-festive-grace-banner.jpg" alt="Festive Grace collection banner" loading="lazy" decoding="async" />
-          </div>
-          <div class="work-meta">
-            <div class="work-meta-top">
-              <span class="work-tag">Brand Campaign</span>
-              <span class="work-open-hint">Preview &nearr;</span>
-            </div>
-            <h4>Festive Grace Collection</h4>
             <p>Conversion-focused design &middot; Canva</p>
           </div>
         </article>
@@ -383,13 +459,26 @@
     </div>
   </section>
 
-  <!-- ============ CLOSING CTA (Deep Maroon Band) ============ -->
-  <section class="band-dark cta-band">
-    <div class="wrap cta-grid reveal">
-      <h2>Ready to scale your brand with end-to-end execution?</h2>
-      <div class="cta-side">
-        <p>Partner with G1 Growth for conversion-focused creatives, Shopify SEO, and paid media built for measurable D2C and B2B growth.</p>
-        <a href="contact.html" class="btn-primary">Get a Custom Quote</a>
+  <!-- ============ 6. PRE-FOOTER FREE AUDIT CTA ============ -->
+  <section class="audit-section" id="free-audit">
+    <div class="wrap">
+      <div class="audit-card reveal">
+        <span class="pill-kicker">Free Brand Diagnostic</span>
+        <h2>Not sure where your brand stands?</h2>
+        <p>We'll review your creatives, Shopify SEO, or CRM workflow and tell you what's working — completely free. No pressure, no pitch. Just clarity.</p>
+        <div class="audit-cta-wrap">
+          <a href="contact.html" class="btn-primary">Get my free audit</a>
+        </div>
+        <div class="audit-ticks">
+          <span class="audit-tick">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            1+ Year Hands-On Execution
+          </span>
+          <span class="audit-tick">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Based in Surat, working across India
+          </span>
+        </div>
       </div>
     </div>
   </section>
@@ -402,47 +491,59 @@
         <a href="index.html" class="footer-logo-link" aria-label="G1 Growth Home">
           <img src="images/logo.png" alt="G1 Growth" class="footer-logo" />
         </a>
-        <p class="footer-summary">Conversion-focused design, Shopify SEO, paid ads &amp; B2B CRM automation for D2C and B2B brands.</p>
+        <p class="footer-summary">Conversion-focused design, AI visuals, full-stack Shopify SEO, paid ads &amp; B2B Zoho CRM automation for D2C and B2B brands.</p>
         <div class="footer-location">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           <span>Surat, Gujarat, India (Serving Pan-India)</span>
         </div>
+        <div class="footer-socials" aria-label="Social Links">
+          <a href="https://www.instagram.com/g1_growth/" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="https://wa.me/918849010733" target="_blank" rel="noopener" class="footer-social-link" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-11.8 7.8L3 21l1.7-6.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+          </a>
+          <a href="mailto:ganeshvarma.work@gmail.com" class="footer-social-link" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          </a>
+        </div>
       </div>
 
       <div class="footer-col">
-        <h4>Quick Links</h4>
+        <h4>Company</h4>
         <ul class="footer-col-list">
           <li><a href="index.html">Home</a></li>
           <li><a href="work.html">Work</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="skills.html">Services</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Core Services</h4>
+        <h4>Services</h4>
         <ul class="footer-col-list">
-          <li><a href="skills.html#services">E-commerce &amp; Ad Creatives</a></li>
-          <li><a href="skills.html#services">AI Visuals &amp; Reels</a></li>
-          <li><a href="skills.html#services">Shopify SEO &amp; Paid Ads</a></li>
-          <li><a href="skills.html#crm-automation">Zoho CRM &amp; Sales Automation</a></li>
+          <li><a href="skills.html#creatives">Ad Creatives &amp; Banners</a></li>
+          <li><a href="skills.html#ai-reels">AI Visuals &amp; Reels</a></li>
+          <li><a href="skills.html#seo">Full-Stack SEO &amp; Blogs</a></li>
+          <li><a href="skills.html#ads">Meta &amp; Google Ads</a></li>
+          <li><a href="skills.html#crm-automation">B2B Zoho CRM Automation</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Connect</h4>
+        <h4>Legal &amp; Connect</h4>
         <ul class="footer-col-list">
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
           <li><a href="mailto:ganeshvarma.work@gmail.com">ganeshvarma.work@gmail.com</a></li>
-          <li><a href="https://wa.me/918849010733" target="_blank" rel="noopener">WhatsApp: +91 88490 10733</a></li>
-          <li><a href="https://www.instagram.com/g1_growth/" target="_blank" rel="noopener">Instagram: @g1_growth</a></li>
+          <li><a href="https://wa.me/918849010733" target="_blank" rel="noopener">+91 88490 10733</a></li>
           <li class="footer-hours">Mon – Sat: 10:00 AM – 7:00 PM IST</li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <div class="footer-copy">© 2026 G1 Growth. All rights reserved.</div>
+      <div class="footer-copy">&copy; 2026 G1 Growth. All rights reserved.</div>
       <div class="footer-legal-links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
