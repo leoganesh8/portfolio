@@ -216,7 +216,15 @@ if (portfolioGrid) {
   window.addEventListener("resize", layoutMasonry);
 }
 
-// ===== Image shimmer skeleton loader & smooth fade-in =====
+// ===== Dotted-Matrix Glow Wave Loader (Images, Videos & Lightbox) =====
+function ensureMatrixLoader(container) {
+  if (!container || container.querySelector(":scope > .media-matrix-loader")) return;
+  const loader = document.createElement("div");
+  loader.className = "media-matrix-loader";
+  loader.setAttribute("aria-hidden", "true");
+  container.appendChild(loader);
+}
+
 function initImageLoaders() {
   const trackedImages = document.querySelectorAll(".work-media img, .hero-preview-thumb img");
 
@@ -229,9 +237,13 @@ function initImageLoaders() {
     }
 
     if (img.complete && img.naturalWidth > 0) {
+      container.classList.remove("is-loading");
       container.classList.add("media-loaded");
     } else {
+      ensureMatrixLoader(container);
+      container.classList.add("is-loading");
       const markLoaded = () => {
+        container.classList.remove("is-loading");
         container.classList.add("media-loaded");
         if (typeof layoutMasonry === "function") {
           layoutMasonry();
@@ -243,28 +255,17 @@ function initImageLoaders() {
   });
 }
 
-// ===== Video dual-ring buffering loader =====
-function ensureVideoBufferOverlay(container) {
-  if (!container || container.querySelector(".video-buffer-loader")) return;
-  const loader = document.createElement("div");
-  loader.className = "video-buffer-loader";
-  loader.setAttribute("aria-hidden", "true");
-  loader.innerHTML =
-    '<div class="buffer-orb">' +
-    '<span class="buffer-ring-outer"></span>' +
-    '<span class="buffer-ring-inner"></span>' +
-    '<span class="buffer-dot"></span>' +
-    "</div>";
-  container.appendChild(loader);
-}
-
 function bindVideoBufferEvents(vid, container) {
   if (!vid || !container || vid.dataset.bufferBound === "true") return;
   vid.dataset.bufferBound = "true";
-  ensureVideoBufferOverlay(container);
+  ensureMatrixLoader(container);
 
-  const showBuffer = () => container.classList.add("is-buffering");
-  const hideBuffer = () => container.classList.remove("is-buffering");
+  const showBuffer = () => {
+    container.classList.add("is-buffering", "is-loading");
+  };
+  const hideBuffer = () => {
+    container.classList.remove("is-buffering", "is-loading");
+  };
 
   vid.addEventListener("loadstart", showBuffer);
   vid.addEventListener("waiting", showBuffer);
@@ -503,9 +504,9 @@ if (lightbox) {
     if (!item) return;
 
     if (item.type === "video") {
-      lightboxMediaWrap.classList.remove("is-lightbox-img", "media-loaded");
+      lightboxMediaWrap.classList.remove("is-lightbox-img", "media-loaded", "is-loading");
       lightboxMediaWrap.innerHTML = `
-      <div class="lightbox-video-container is-buffering">
+      <div class="lightbox-video-container is-buffering is-loading">
         <video src="${item.src}" controls controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture autoplay playsinline></video>
       </div>`;
       const lbContainer = lightboxMediaWrap.querySelector(".lightbox-video-container");
@@ -513,20 +514,25 @@ if (lightbox) {
       if (lbVid && lbContainer) {
         bindVideoBufferEvents(lbVid, lbContainer);
         if (lbVid.readyState < 2) {
-          lbContainer.classList.add("is-buffering");
+          lbContainer.classList.add("is-buffering", "is-loading");
         }
         lbVid.addEventListener("contextmenu", (e) => e.preventDefault());
       }
     } else {
       lightboxMediaWrap.classList.add("is-lightbox-img");
-      lightboxMediaWrap.classList.remove("media-loaded");
+      lightboxMediaWrap.classList.remove("media-loaded", "is-loading");
       lightboxMediaWrap.innerHTML = `<img src="${item.src}" alt="${item.alt || ""}">`;
       const lbImg = lightboxMediaWrap.querySelector("img");
       if (lbImg) {
         if (lbImg.complete && lbImg.naturalWidth > 0) {
           lightboxMediaWrap.classList.add("media-loaded");
         } else {
-          const onImgReady = () => lightboxMediaWrap.classList.add("media-loaded");
+          ensureMatrixLoader(lightboxMediaWrap);
+          lightboxMediaWrap.classList.add("is-loading");
+          const onImgReady = () => {
+            lightboxMediaWrap.classList.remove("is-loading");
+            lightboxMediaWrap.classList.add("media-loaded");
+          };
           lbImg.addEventListener("load", onImgReady, { once: true });
           lbImg.addEventListener("error", onImgReady, { once: true });
         }
@@ -571,7 +577,7 @@ if (lightbox) {
   function closeLightbox() {
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
-    lightboxMediaWrap.classList.remove("is-lightbox-img", "media-loaded");
+    lightboxMediaWrap.classList.remove("is-lightbox-img", "media-loaded", "is-loading", "is-buffering");
     lightboxMediaWrap.innerHTML = "";
     document.body.style.overflow = "";
   }

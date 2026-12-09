@@ -4143,201 +4143,167 @@ html.theme-ready .filter-tabs {
 
 
 /* ============================================
-   IMAGE SHIMMER SKELETON & FADE-IN LOADER
-   Light (#F3EFF1 sweep) & Dark (#1E1A20 sweep)
+   DOTTED-MATRIX DIAGONAL GLOW WAVE LOADER
+   Pure CSS, GPU-accelerated (translate3d + halftone mask)
+   Light (#F2EFF1 / #771C38) & Dark (#141116 / #E26D8E)
    ============================================ */
-@keyframes g1-shimmer {
+@keyframes g1-matrix-wave {
   0% {
-    background-position: 200% 0;
+    transform: translate3d(-55%, -55%, 0) rotate(-32deg);
   }
   100% {
-    background-position: -200% 0;
+    transform: translate3d(55%, 55%, 0) rotate(-32deg);
+  }
+}
+
+@keyframes g1-matrix-reduced-pulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
   }
 }
 
 .hero-preview-thumb,
 .work-media.has-img,
-.lightbox-media-wrap {
+.video-tile-media,
+.lightbox-media-wrap,
+.lightbox-video-container {
   position: relative;
 }
 
-.work-media.has-img:not(.media-loaded) {
-  min-height: 210px;
+.work-media.has-img.is-loading {
+  min-height: 240px;
 }
 
-.lightbox-media-wrap.is-lightbox-img:not(.media-loaded) {
-  min-height: 280px;
-  width: 100%;
+.lightbox-media-wrap.is-lightbox-img.is-loading {
+  min-width: min(460px, 82vw);
+  min-height: min(340px, 52vh);
 }
 
-/* Shimmer surface overlay while image is loading */
-.hero-preview-thumb:not(.media-loaded)::before,
-.work-media.has-img:not(.media-loaded)::before,
-.lightbox-media-wrap.is-lightbox-img:not(.media-loaded)::before {
+.lightbox-video-container {
+  position: relative;
+  min-width: min(340px, 84vw);
+  min-height: 240px;
+}
+
+/* Dotted Matrix Overlay */
+.media-matrix-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  border-radius: inherit;
+  background-color: #F2EFF1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+/* Translucent frosted dark-mode matrix base */
+[data-theme="dark"] .media-matrix-loader {
+  background-color: #141116;
+}
+
+/* Active loading / buffering states */
+.hero-preview-thumb.is-loading > .media-matrix-loader,
+.work-media.is-loading > .media-matrix-loader,
+.video-tile-media.is-buffering > .media-matrix-loader,
+.lightbox-media-wrap.is-loading > .media-matrix-loader,
+.lightbox-video-container.is-loading > .media-matrix-loader,
+.lightbox-video-container.is-buffering > .media-matrix-loader {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Keep native video controls interactive during playback/buffering */
+.lightbox-video-container > .media-matrix-loader {
+  bottom: 48px;
+}
+
+/* Dim play badge while video is actively buffering */
+.video-tile-media.is-buffering .video-play-action {
+  opacity: 0.12;
+  transition: opacity 0.25s ease;
+}
+
+/* Layer 1: Soft diffused diagonal glowing wave sweeping top-left -> bottom-right */
+.media-matrix-loader::before {
+  content: "";
+  position: absolute;
+  inset: -65%;
+  background: linear-gradient(
+    90deg,
+    rgba(119, 28, 56, 0) 14%,
+    rgba(226, 109, 142, 0.42) 32%,
+    rgba(119, 28, 56, 0.72) 48%,
+    rgba(255, 255, 255, 0.92) 55%,
+    rgba(119, 28, 56, 0.35) 68%,
+    rgba(119, 28, 56, 0) 85%
+  );
+  filter: blur(22px);
+  will-change: transform;
+  animation: g1-matrix-wave 2s linear infinite;
+}
+
+[data-theme="dark"] .media-matrix-loader::before {
+  background: linear-gradient(
+    90deg,
+    rgba(226, 109, 142, 0) 14%,
+    rgba(119, 28, 56, 0.48) 28%,
+    rgba(226, 109, 142, 0.52) 42%,
+    rgba(255, 255, 255, 0.88) 51%,
+    rgba(202, 184, 245, 0.44) 62%,
+    rgba(226, 109, 142, 0) 84%
+  );
+  filter: blur(24px);
+}
+
+/* Layer 2: Precision micro-dot halftone perforation mask + ambient dot tint & vignette */
+.media-matrix-loader::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 2;
-  background-color: #F3EFF1;
-  background-image: linear-gradient(
-    115deg,
-    #F3EFF1 25%,
-    rgba(255, 255, 255, 0.85) 50%,
-    #F3EFF1 75%
-  );
-  background-size: 200% 100%;
-  animation: g1-shimmer 1.55s ease-in-out infinite;
-  pointer-events: none;
+  background-image:
+    radial-gradient(circle at center, transparent 0 0, transparent 100%),
+    radial-gradient(circle at center, rgba(119, 28, 56, 0.14) 1.05px, #F2EFF1 1.45px);
+  background-size: 100% 100%, 4.5px 4.5px;
+  box-shadow: inset 0 0 34px 10px #F2EFF1;
 }
 
-[data-theme="dark"] .hero-preview-thumb:not(.media-loaded)::before,
-[data-theme="dark"] .work-media.has-img:not(.media-loaded)::before,
-[data-theme="dark"] .lightbox-media-wrap.is-lightbox-img:not(.media-loaded)::before {
-  background-color: #1E1A20;
-  background-image: linear-gradient(
-    115deg,
-    #1E1A20 25%,
-    rgba(255, 255, 255, 0.08) 50%,
-    #1E1A20 75%
-  );
+[data-theme="dark"] .media-matrix-loader::after {
+  background-image:
+    radial-gradient(circle at center, transparent 0 0, transparent 100%),
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.07) 1.05px, #141116 1.45px);
+  background-size: 100% 100%, 4.5px 4.5px;
+  box-shadow: inset 0 0 38px 12px #141116;
 }
 
-/* Hide image until loaded, then smooth 0.4s fade-in */
+/* Reduced-motion safe fallback: calm static pulse */
+@media (prefers-reduced-motion: reduce) {
+  .media-matrix-loader::before {
+    animation: g1-matrix-reduced-pulse 2.6s ease-in-out infinite;
+    transform: rotate(-32deg);
+    inset: -15%;
+  }
+}
+
+/* Blur-to-sharp image reveal once loaded */
 .hero-preview-thumb img,
 .work-media.has-img img,
 .lightbox-media-wrap.is-lightbox-img img {
   opacity: 0;
-  transition: opacity 0.4s ease, transform 0.6s ease;
+  filter: blur(8px);
+  transition: opacity 0.45s ease, filter 0.55s ease, transform 0.6s ease;
 }
 
 .hero-preview-thumb.media-loaded img,
 .work-media.has-img.media-loaded img,
 .lightbox-media-wrap.is-lightbox-img.media-loaded img {
   opacity: 1;
-}
-
-/* ============================================
-   VIDEO DUAL-RING ORBITAL BUFFERING LOADER
-   Light (#771C38) & Dark (#E26D8E)
-   ============================================ */
-@keyframes g1-spin-cw {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-@keyframes g1-spin-ccw {
-  0% { transform: rotate(360deg); }
-  100% { transform: rotate(0deg); }
-}
-
-@keyframes g1-pulse-core {
-  0%, 100% {
-    transform: scale(0.85);
-    opacity: 0.75;
-  }
-  50% {
-    transform: scale(1.2);
-    opacity: 1;
-  }
-}
-
-.lightbox-video-container {
-  position: relative;
-  min-width: min(320px, 84vw);
-  min-height: 220px;
-}
-
-.video-buffer-loader {
-  position: absolute;
-  inset: 0;
-  z-index: 9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.28s ease, visibility 0.28s ease;
-}
-
-[data-theme="dark"] .video-buffer-loader {
-  background-color: rgba(15, 13, 16, 0.36);
-}
-
-.video-tile-media.is-buffering .video-buffer-loader,
-.lightbox-video-container.is-buffering .video-buffer-loader {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* Dim inline play overlay while buffering so spinner stays crisp */
-.video-tile-media.is-buffering .video-play-action {
-  opacity: 0.15;
-}
-
-.buffer-orb {
-  position: relative;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 8px 24px rgba(119, 28, 56, 0.22);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-[data-theme="dark"] .buffer-orb {
-  background-color: rgba(26, 23, 28, 0.90);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
-}
-
-.buffer-ring-outer {
-  position: absolute;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 2.5px solid rgba(119, 28, 56, 0.18);
-  border-top-color: var(--maroon);
-  border-right-color: var(--maroon);
-  animation: g1-spin-cw 0.95s linear infinite;
-}
-
-.buffer-ring-inner {
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  border-bottom-color: var(--maroon);
-  border-left-color: var(--maroon);
-  animation: g1-spin-ccw 0.75s linear infinite;
-}
-
-.buffer-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--maroon);
-  animation: g1-pulse-core 1.15s ease-in-out infinite;
-}
-
-[data-theme="dark"] .buffer-ring-outer {
-  border-color: rgba(226, 109, 142, 0.20);
-  border-top-color: #E26D8E;
-  border-right-color: #E26D8E;
-}
-
-[data-theme="dark"] .buffer-ring-inner {
-  border-bottom-color: #E26D8E;
-  border-left-color: #E26D8E;
-}
-
-[data-theme="dark"] .buffer-dot {
-  background-color: #E26D8E;
+  filter: blur(0);
 }
 
 
