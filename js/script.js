@@ -1,3 +1,43 @@
+// ===== Clean URL Canonicalization on Production & Active Nav Highlighting =====
+(function () {
+  const host = window.location.hostname;
+  if (host === "g1scale.com" || host === "www.g1scale.com") {
+    const pathname = window.location.pathname;
+    let cleanPath = pathname;
+    if (pathname === "/index.html" || pathname === "/index") {
+      cleanPath = "/";
+    } else if (pathname.endsWith(".html")) {
+      cleanPath = pathname.slice(0, -5);
+    }
+    if (cleanPath !== pathname) {
+      try {
+        window.history.replaceState(null, "", cleanPath + window.location.search + window.location.hash);
+      } catch (e) {}
+    }
+  }
+
+  function normalizeRoute(href) {
+    if (!href) return "/";
+    const pathOnly = href.split("?")[0].split("#")[0];
+    if (pathOnly === "" || pathOnly === "/" || pathOnly === "/index" || pathOnly === "/index.html" || pathOnly === "index.html") {
+      return "/";
+    }
+    return pathOnly.replace(/\.html$/i, "").replace(/\/+$/, "") || "/";
+  }
+
+  const currentRoute = normalizeRoute(window.location.pathname);
+  document.querySelectorAll(".nav-links > li > a, .mobile-menu-links a").forEach((link) => {
+    const linkRoute = normalizeRoute(link.getAttribute("href"));
+    const isMatch = linkRoute === currentRoute;
+    link.classList.toggle("active", isMatch);
+    if (isMatch) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+})();
+
 // ===== Light / Dark Mode toggle with localStorage persistence =====
 const themeToggleBtn = document.getElementById("theme-toggle");
 
@@ -742,7 +782,7 @@ if (briefForm) {
     const budget = budgetEl ? budgetEl.value : "";
 
     const lines = [
-      "Hi G1 Growth, here is my project brief:",
+      "Hi G1Scale, here is my project brief:",
       "",
       `Name: ${name || "-"}`,
       `Brand / Company: ${company || "-"}`,
@@ -760,7 +800,7 @@ if (briefForm) {
   function syncEmailFallback() {
     if (!briefEmailFallback) return;
     const { name, message } = buildBriefPayload();
-    const subject = name ? `Project Brief from ${name} — G1 Growth` : "Project Brief — G1 Growth";
+    const subject = name ? `Project Brief from ${name} — G1Scale` : "Project Brief — G1Scale";
     briefEmailFallback.href =
       `mailto:ganeshvarma.work@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
   }

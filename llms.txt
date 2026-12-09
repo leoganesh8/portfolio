@@ -1,67 +1,54 @@
-# G1 Growth
+# G1Scale
 
-> Digital Growth & Creative Services partner for D2C and B2B brands — delivering conversion-focused design, AI creatives, short-form Reels, 350+ SKU Shopify SEO, Meta & Google Ads, and Zoho CRM workflow automation.
+> Digital Growth & Creative Agency for D2C and B2B brands — delivering conversion-focused design, AI creatives, short-form Reels, full-stack Shopify SEO & 30+ SEO blogs, Meta & Google Ads, and B2B Zoho CRM workflow automation.
 
+- **Brand:** G1Scale
 - **Founder:** Ganesh Varma
 - **Location:** Surat, Gujarat, India (Serving Pan-India)
-- **Website:** https://leoganesh8.github.io/portfolio/
+- **Website:** https://g1scale.com/
 - **Business Hours:** Mon – Sat: 10:00 AM – 7:00 PM IST
 
 ---
 
-## Core Services & Starting Packages
+## Core Services
 
-### Individual Services
-1. **CRM Setup & Sales Workflow Automation (Zoho CRM):** Data cleaning, deduplication, multi-stage sales pipelines, custom team views, duplicate phone validation, role-based access control (RBAC), live team training, and daily WhatsApp SOPs.
-2. **E-commerce & Social Media Design:** High-converting website hero banners, PDP comparison infographics, festival campaigns, and swipeable Instagram carousels.
-3. **AI Product Visuals & AI Video Ads:** Photorealistic AI studio scenes, editorial lifestyle product visuals, and scroll-stopping AI video ad creatives.
-4. **Short-Form Video & Reels Editing:** Fast-paced Reels, UGC ad edits, hook-driven motion graphics, and product showcase cuts.
-5. **E-commerce & Shopify SEO:** High-intent keyword mapping, SEO-rich titles/meta descriptions, alt-text optimization, and structured collection/SKU optimization (350+ product listings optimized).
-6. **Meta & Google Ads Setup & Management:** Campaign architecture, audience targeting, creative testing, and weekly optimization for D2C and B2B acquisition.
+Every D2C store and B2B sales team has unique growth bottlenecks. Engagements are custom-scoped around brand stage and highest-impact priorities:
 
-### Fixed-Scope Packages
-- **Creative & Content Retainer** — Starting from ₹12,000 / month
-  - 8 Website Banners / Product Graphics
-  - 4 Instagram Carousels (up to 6 slides each)
-  - 4 Short-Form Reels or AI Video Ads (up to 45 sec)
-  - 8 AI Product Visuals / Studio Mockups
-  - Up to 2 revision rounds per creative
-- **E-commerce Growth Pack** — Starting from ₹22,000 / month
-  - Shopify SEO optimization for up to 40 product listings/month
-  - 8 Performance Ad Graphics + 4 Ad Reels / AI Video Ads
-  - Meta & Google Ads setup, audience targeting, and weekly optimization
-  - Monthly performance report *(ad spend & 3rd-party app costs excluded)*
-- **B2B CRM & Workflow Automation** — Starting from ₹25,000 (One-Time Setup)
-  - Data cleaning & migration for up to 2,500 leads
-  - Custom sales pipeline & team workflow views in Zoho CRM
-  - Duplicate validation rules & role-based access control (RBAC)
-  - 1 live team training session + daily WhatsApp SOP
-  - 15 days post-launch support *(Zoho subscription billed directly to client)*
+1. **E-commerce & Ad Creatives:** Conversion-first Shopify storefront hero banners, desktop & mobile sale campaigns, PDP benefit & ingredient infographics, and swipeable Instagram product carousels.
+2. **AI Visuals & Video Ads:** Studio-grade AI fashion lookbooks, multi-angle catalog mockups, and dynamic AI video ads engineered for rapid creative testing.
+3. **Short-Form Video & Reels Editing:** Hook-first vertical storytelling, rhythmic CapCut pacing, behind-the-scenes craft reels, and UGC performance ad edits.
+4. **Full-Stack SEO & 30+ SEO Blogs (Shopify & D2C):**
+   - **On-Page & Shopify SEO:** SEO titles, meta descriptions, H1–H3 hierarchy, internal linking, descriptive alt text, and 350+ optimized product SKUs.
+   - **SEO Blog Writing & Custom Visuals (30+ Published):** Search-intent long-form articles, Google PAA FAQs, duplicate checks, plus custom 16:9 hero covers, educational infographics, and product visuals.
+   - **Technical SEO & Site Audits:** GSC + GA4 blog inventory audits across 170+ URLs, keyword cannibalization consolidation, 301 redirects, XML sitemaps, and JSON-LD schema.
+   - **Off-Page SEO & Performance Tracking:** Clean backlink & citation hygiene, UTM attribution, and monthly organic reporting.
+5. **Meta & Google Ads Management:** Full-funnel acquisition setup, audience segmentation, conversion tracking hygiene, and weekly creative & bid optimization.
+6. **B2B Zoho CRM Automation:** Excel/WhatsApp lead data cleaning & migration, custom multi-stage sales pipelines, duplicate phone validation, role-based access control (RBAC), live team training, and daily WhatsApp SOPs.
 
 ---
 
-## Key Portfolio Highlights
+## Key Case Studies & Portfolio Highlights
 
-- **Vishal Traders (B2B Sales CRM & Pipeline Automation):** Standardized, deduplicated, and migrated **2,000+ scattered Excel & WhatsApp leads** (shops and vendors) into Zoho CRM; built a **13-stage lead lifecycle**, **5 team workflow views**, duplicate phone validation, and RBAC permissions, followed by live training, daily WhatsApp SOPs, and an automation roadmap.
-- **Cambio Period Care (D2C Brand & Performance Creatives):** Delivered conversion-focused website hero banners, Cramp Relief Patch e-commerce product graphics, ingredient infographics, and AI video ads.
-- **350+ Shopify SEO Product Listings:** Executed structured catalog optimization across multiple product categories alongside Meta & Google Ads management, plus **20 Video Edits / AI Reels**, **11 E-commerce Banners**, **6 Carousel Sets**, and **17 AI Image Assets**.
+- **Vishal Traders (B2B Sales CRM & Pipeline Automation):** Standardized, deduplicated, and migrated **2,000+ scattered Excel & WhatsApp leads** (shops and vendors) into Zoho CRM; engineered a **13-stage lead lifecycle**, **5 team workflow views**, duplicate phone validation, and RBAC governance with live training and daily WhatsApp SOPs.
+- **CambioWoman (D2C Shopify SEO Audit & Content Growth):** Audited **170+ live Shopify blog URLs** using Google Search Console & GA4, mapped **43 high-priority fixes** in a 4-week sprint, consolidated keyword cannibalization via 301 redirects, wrote and shipped **30+ E-E-A-T SEO blogs with custom visuals**, and optimized **350+ Shopify SKUs**.
+- **Cambio Period Care & Fashion Creative Archive:** Delivered website hero banners, Cramp Relief Patch graphics, ingredient infographics, AI video ads, 20+ Reels edits, 11 e-commerce banners, 6 carousel sets, and 17 AI image collections.
 
 ---
 
 ## Key Pages
 
-- [Home — G1 Growth Overview](https://leoganesh8.github.io/portfolio/)
-- [Selected Work & Case Studies](https://leoganesh8.github.io/portfolio/work.html)
-- [Services & Pricing Packages](https://leoganesh8.github.io/portfolio/skills.html)
-- [About G1 Growth](https://leoganesh8.github.io/portfolio/about.html)
-- [Contact & Custom Quote](https://leoganesh8.github.io/portfolio/contact.html)
-- [Privacy Policy](https://leoganesh8.github.io/portfolio/privacy.html)
-- [Terms of Service](https://leoganesh8.github.io/portfolio/terms.html)
+- [Home — G1Scale](https://g1scale.com/)
+- [Selected Work & Case Studies](https://g1scale.com/work)
+- [Services & Capabilities](https://g1scale.com/skills)
+- [About G1Scale](https://g1scale.com/about)
+- [Let's Get the Brief — Contact](https://g1scale.com/contact)
+- [Privacy Policy](https://g1scale.com/privacy)
+- [Terms of Service](https://g1scale.com/terms)
 
 ---
 
 ## Contact
 
 - **Email:** ganeshvarma.work@gmail.com
-- **WhatsApp:** +91 88490 10733 (https://wa.me/918849010733)
+- **WhatsApp Business:** +91 88490 10733 (https://wa.me/918849010733)
 - **Instagram:** @g1_growth (https://www.instagram.com/g1_growth/)

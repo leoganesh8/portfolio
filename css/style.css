@@ -1,9 +1,9 @@
 ﻿/* ============================================
-   G1 Growth — Digital Growth & Creative Services
+   G1Scale — Digital Growth & Creative Agency
    Brand System:
    Deep Maroon (#771C38), Pure White (#FFFFFF),
-   Soft Neutral Off-White (#F9F7F8),
-   Deep Charcoal (#1E1E24)
+   Soft Card Surface (#F6F5F6),
+   Charcoal (#1A181B)
    ============================================ */
 
 :root {
@@ -176,16 +176,39 @@ button {
   gap: 24px;
 }
 
-.nav-mark {
+.nav-mark,
+.brand-lockup {
   display: inline-flex;
   align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.brand-mark-icon {
+  height: 28px;
+  width: 28px;
+  object-fit: contain;
+  display: block;
   flex-shrink: 0;
 }
 
-.brand-logo {
-  height: 36px;
-  width: auto;
-  display: block;
+.brand-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-body);
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.brand-g1 {
+  color: var(--maroon);
+}
+
+.brand-scale {
+  color: var(--charcoal);
 }
 
 .nav-links {
@@ -576,8 +599,12 @@ button {
   :root {
     --nav-height: 68px;
   }
-  .brand-logo {
-    height: 34px;
+  .brand-mark-icon {
+    height: 26px;
+    width: 26px;
+  }
+  .brand-wordmark {
+    font-size: 1.24rem;
   }
   .mobile-menu {
     padding: 16px 18px 24px;
@@ -3194,16 +3221,27 @@ button {
 .footer-logo-link {
   display: inline-flex;
   align-items: center;
-  background-color: #FFFFFF;
-  padding: 5px 12px;
-  border-radius: 8px;
+  gap: 9px;
   margin-bottom: 16px;
+  text-decoration: none;
 }
 
-.footer-logo {
-  height: 30px;
-  width: auto;
-  display: block;
+.site-footer .brand-mark-icon {
+  height: 28px;
+  width: 28px;
+  filter: drop-shadow(0 0 8px rgba(226, 109, 142, 0.25));
+}
+
+.site-footer .brand-wordmark {
+  font-size: 1.32rem;
+}
+
+.site-footer .brand-g1 {
+  color: #E26D8E;
+}
+
+.site-footer .brand-scale {
+  color: #FFFFFF;
 }
 
 .footer-summary {
@@ -3421,26 +3459,17 @@ html.theme-ready .filter-tabs {
   outline-color: var(--accent-dark-rose);
 }
 
-/* Keep original Maroon logo on a subtle white pill in dark mode (zero color filters) */
-[data-theme="dark"] .nav-mark,
-[data-theme="dark"] .footer-logo-link {
-  background-color: #FFFFFF;
-  padding: 4px 10px;
-  border-radius: 6px;
+/* Dark Mode G1Scale brand lockup (no white box) */
+[data-theme="dark"] .brand-mark-icon {
+  filter: drop-shadow(0 0 8px rgba(226, 109, 142, 0.28));
 }
 
-[data-theme="dark"] .brand-logo {
-  height: 34px;
+[data-theme="dark"] .brand-g1 {
+  color: var(--accent-dark-rose);
 }
 
-[data-theme="dark"] .footer-logo {
-  height: 30px;
-}
-
-@media (max-width: 640px) {
-  [data-theme="dark"] .brand-logo {
-    height: 30px;
-  }
+[data-theme="dark"] .brand-scale {
+  color: #FFFFFF;
 }
 
 /* Dark Mode Navbar, Dropdown & Mobile Drawer */
@@ -4133,12 +4162,6 @@ html.theme-ready .filter-tabs {
 [data-theme="dark"] .site-footer {
   background-color: #110E12;
   border-top-color: rgba(255, 255, 255, 0.08);
-}
-
-[data-theme="dark"] .footer-logo-link {
-  background-color: #FFFFFF;
-  padding: 5px 12px;
-  border-radius: 8px;
 }
 
 
