@@ -1,4 +1,16 @@
 User-agent: *
 Allow: /
+Allow: /favicon.ico
+Allow: /images/
+
+User-agent: Googlebot
+Allow: /
+Allow: /favicon.ico
+Allow: /images/
+
+User-agent: Googlebot-Image
+Allow: /
+Allow: /favicon.ico
+Allow: /images/
 
 Sitemap: https://g1scale.com/sitemap.xml
