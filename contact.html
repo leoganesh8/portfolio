@@ -229,31 +229,16 @@
           </div>
         </div>
 
-        <div class="brief-group">
-          <span class="brief-group-title">Estimated Budget (Optional)</span>
-          <div class="brief-pills-wrap" role="radiogroup" aria-label="Estimated Budget">
-            <div>
-              <input type="radio" id="bud-15" name="brief_budget" value="Under ₹15K" class="brief-pill-input" />
-              <label for="bud-15" class="brief-pill">Under &#8377;15K</label>
-            </div>
-            <div>
-              <input type="radio" id="bud-30" name="brief_budget" value="₹15K – ₹30K" class="brief-pill-input" />
-              <label for="bud-30" class="brief-pill">&#8377;15K – &#8377;30K</label>
-            </div>
-            <div>
-              <input type="radio" id="bud-50" name="brief_budget" value="₹30K – ₹50K+" class="brief-pill-input" />
-              <label for="bud-50" class="brief-pill">&#8377;30K – &#8377;50K+</label>
-            </div>
-            <div>
-              <input type="radio" id="bud-call" name="brief_budget" value="Discuss on Call" class="brief-pill-input" />
-              <label for="bud-call" class="brief-pill">Discuss on Call</label>
-            </div>
-          </div>
-        </div>
-
         <div class="brief-field">
           <label for="brief-details" class="brief-label">Tell Us About Your Project</label>
           <textarea id="brief-details" name="details" class="brief-textarea" rows="3" placeholder="Share your website/store link, current challenges, timeline, or goals..."></textarea>
+        </div>
+
+        <div class="brief-consent">
+          <input type="checkbox" id="brief-consent" name="consent" class="brief-consent-input" required />
+          <label for="brief-consent" class="brief-consent-label">
+            I agree to G1Scale's <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms &amp; Conditions</a> to be contacted regarding my project brief.
+          </label>
         </div>
 
         <p id="brief-error" class="brief-error" role="alert" hidden></p>

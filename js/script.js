@@ -753,6 +753,7 @@ const briefForm = document.getElementById("brief-form");
 if (briefForm) {
   const briefError = document.getElementById("brief-error");
   const briefEmailFallback = document.getElementById("brief-email-fallback");
+  const briefConsent = document.getElementById("brief-consent");
 
   // Optional query-param service preselection (?service=...)
   try {
@@ -778,9 +779,6 @@ if (briefForm) {
       briefForm.querySelectorAll('input[name="brief_service"]:checked')
     ).map((el) => el.value);
 
-    const budgetEl = briefForm.querySelector('input[name="brief_budget"]:checked');
-    const budget = budgetEl ? budgetEl.value : "";
-
     const lines = [
       "Hi G1Scale, here is my project brief:",
       "",
@@ -789,12 +787,38 @@ if (briefForm) {
       `Email: ${email || "-"}`,
       `WhatsApp: ${whatsapp || "-"}`,
       `Services Interested In: ${services.length ? services.join(", ") : "General Inquiry"}`,
-      `Budget Range: ${budget || "Not specified"}`,
       "",
       `Project Details: ${details || "Looking to discuss growth & execution."}`
     ];
 
     return { name, message: lines.join("\n") };
+  }
+
+  function validateBriefForm() {
+    const { name, message } = buildBriefPayload();
+    if (!name) {
+      if (briefError) {
+        briefError.textContent = "Please enter your name so we know who to address.";
+        briefError.hidden = false;
+      }
+      document.getElementById("brief-name")?.focus();
+      return null;
+    }
+
+    if (briefConsent && !briefConsent.checked) {
+      if (briefError) {
+        briefError.textContent = "Please agree to G1Scale's Privacy Policy and Terms & Conditions to proceed.";
+        briefError.hidden = false;
+      }
+      briefConsent.focus();
+      return null;
+    }
+
+    if (briefError) {
+      briefError.textContent = "";
+      briefError.hidden = true;
+    }
+    return { name, message };
   }
 
   function syncEmailFallback() {
@@ -806,28 +830,37 @@ if (briefForm) {
   }
 
   briefForm.addEventListener("input", syncEmailFallback);
-  briefForm.addEventListener("change", syncEmailFallback);
+  briefForm.addEventListener("change", () => {
+    syncEmailFallback();
+    if (briefError && !briefError.hidden) {
+      const hasName = Boolean((document.getElementById("brief-name")?.value || "").trim());
+      const hasConsent = !briefConsent || briefConsent.checked;
+      if (hasName && hasConsent) {
+        briefError.textContent = "";
+        briefError.hidden = true;
+      }
+    }
+  });
   syncEmailFallback();
+
+  if (briefEmailFallback) {
+    briefEmailFallback.addEventListener("click", (e) => {
+      const validated = validateBriefForm();
+      if (!validated) {
+        e.preventDefault();
+        return;
+      }
+      syncEmailFallback();
+    });
+  }
 
   briefForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const { name, message } = buildBriefPayload();
-    if (!name) {
-      if (briefError) {
-        briefError.textContent = "Please enter your name so we know who to address.";
-        briefError.hidden = false;
-      }
-      document.getElementById("brief-name")?.focus();
-      return;
-    }
-
-    if (briefError) {
-      briefError.textContent = "";
-      briefError.hidden = true;
-    }
+    const validated = validateBriefForm();
+    if (!validated) return;
 
     syncEmailFallback();
-    const waUrl = `https://wa.me/918849010733?text=${encodeURIComponent(message)}`;
+    const waUrl = `https://wa.me/918849010733?text=${encodeURIComponent(validated.message)}`;
     window.open(waUrl, "_blank", "noopener,noreferrer");
   });
 }
