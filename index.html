@@ -55,12 +55,17 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": "https://g1scale.com/#organization",
       "name": "G1Scale",
       "url": "https://g1scale.com/",
       "logo": "https://g1scale.com/images/favicon-192.png",
       "image": "https://g1scale.com/images/og-preview.jpg",
-      "description": "Digital Growth & Creative Services partner for D2C and B2B brands: conversion-focused design, AI creatives, Reels editing, Shopify SEO, paid ads, and Zoho CRM automation.",
+      "description": "Digital Growth & Creative Agency founded by Ganesh Varma in Surat, India — delivering Full-Stack Search (SEO, AEO, GEO, AIO, SXO), Shopify PDP CRO & Storefront UX, Ad Creatives & AI Visuals, Meta & Google Ads, and B2B Zoho CRM Automation.",
+      "founder": {
+        "@type": "Person",
+        "name": "Ganesh Varma"
+      },
       "email": "ganeshvarma.work@gmail.com",
       "address": {
         "@type": "PostalAddress",
@@ -68,15 +73,111 @@
         "addressRegion": "Gujarat",
         "addressCountry": "IN"
       },
+      "areaServed": "IN",
       "sameAs": [
         "https://www.instagram.com/g1_growth/"
-      ]
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "G1Scale Digital Growth Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Full-Stack Search (SEO, AEO, GEO, AIO, SXO)"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Shopify PDP CRO & Storefront UX"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ad Creatives & AI Visuals"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Meta & Google Ads"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "B2B Zoho CRM Automation"
+            }
+          }
+        ]
+      }
     },
     {
       "@type": "WebSite",
       "name": "G1Scale",
       "alternateName": "G1Scale Agency",
       "url": "https://g1scale.com/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://g1scale.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What services does G1Scale offer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "G1Scale is a digital growth and creative partner based in Surat, serving D2C and B2B brands across India. We deliver conversion-focused e-commerce banners, AI product visuals, short-form Reels, full-stack search optimization (SEO, AEO, GEO, AIO, SXO), Shopify PDP CRO, Meta and Google Ads, and B2B Zoho CRM workflow automation in one place."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between SEO, AEO, GEO, AIO, and SXO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SEO improves organic rankings across Google search. AEO formats direct answers and FAQPage schema for featured snippets and voice queries. GEO structures fact-first guides so AI engines cite your brand. AIO reinforces consistent entity schema across models, while SXO optimizes storefront UX, navigation, and checkout flows to convert high-intent visitors reliably."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does G1Scale optimize Shopify product pages for both Google rankings and conversions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We combine technical Shopify SEO with above-the-fold CRO engineering. We structure keyword-rich informational copy, refine compact desktop image galleries, elevate star ratings and Buy Now buttons, highlight add-on bundle value, streamline mobile headers, cart drawers, and Phone-plus-Email logins, and stabilize slow-network UI behavior so checkout flows and product accordions stay fast."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does G1Scale handle product visuals and conversion-focused ad creatives?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "G1Scale designs storefront hero banners, PDP infographics, add-on bundle visuals, AI fashion lookbooks, and short-form Reels engineered specifically to lift click-through rates and average order value. Every asset pairs value-inclusion messaging with mobile-first framing, delivering rapid creative testing variants for Meta ads and D2C launches without slow studio shoot delays."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does B2B Zoho CRM automation replace Excel and WhatsApp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We audit, deduplicate, and migrate scattered Excel sheets and WhatsApp inquiries into structured Zoho CRM pipelines with custom deal stages and team views. Automated phone validation prevents duplicates, role-based access protects sensitive data, and daily WhatsApp follow-up SOPs keep sales teams disciplined across thousands of active B2B leads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I start a project with G1Scale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Starting with G1Scale takes two minutes via our brief form or a direct WhatsApp message. Select your priority channels—such as Shopify SXO, ad creatives, paid ads, or Zoho CRM—and share your website link. We review your funnel and reply with a scoped audit and custom execution proposal."
+          }
+        }
+      ]
     }
   ]
 }
@@ -200,8 +301,8 @@
   <header class="hero-framer">
     <div class="wrap">
       <span class="pill-kicker reveal"><span class="dot"></span> Digital Growth &amp; Creative Agency &middot; Surat, India</span>
-      <h1 class="reveal" style="--delay: 80ms">Your brand deserves <span class="accent-word">growth</span>, not just creatives.</h1>
-      <p class="hero-framer-sub reveal" style="--delay: 140ms">One dedicated partner for conversion-focused design, AI product visuals, full-stack Shopify SEO, Meta &amp; Google Ads, and B2B Zoho CRM automation.</p>
+      <h1 class="reveal" style="--delay: 80ms">Your brand deserves <span class="accent-word">scale</span>, not just creatives.</h1>
+      <p class="hero-framer-sub reveal" style="--delay: 140ms">One dedicated partner for conversion-focused design, AI product visuals, Shopify SEO, AEO, GEO &amp; SXO (PDP CRO), Meta &amp; Google Ads, and B2B Zoho CRM automation.</p>
 
       <div class="hero-framer-actions reveal" style="--delay: 200ms">
         <a href="/contact" class="btn-primary">Get a Free Brand Audit</a>
@@ -225,7 +326,7 @@
     <div class="wrap">
       <div class="section-head section-head-centered reveal">
         <span class="section-kicker">What We Do</span>
-        <h2>Full-stack growth under one roof.</h2>
+        <h2>Full-stack growth built to scale under one roof.</h2>
         <p>Every asset, keyword, and ad system is crafted together so your creative, organic search, and sales pipeline compound into revenue.</p>
       </div>
 
@@ -270,8 +371,8 @@
               </div>
               <span class="bento-tag">03 &middot; Organic</span>
             </div>
-            <h3>Full-Stack SEO &amp; Blogs</h3>
-            <p>GSC + GA4 blog audits across 170+ URLs, 30+ E-E-A-T SEO blogs with custom visuals, 301 cannibalization fixes &amp; 350+ Shopify SKUs.</p>
+            <h3>Shopify SEO, AEO, GEO &amp; SXO</h3>
+            <p>Full-stack search &amp; PDP CRO: 170+ GSC/GA4 blog audits, 30+ AI-citable blogs, 350+ Shopify SKUs, 301s &amp; checkout UX optimization.</p>
           </div>
           <div class="bento-card-foot">
             <a href="/skills#seo" class="bento-pill-link">Read more &rarr;</a>
@@ -461,12 +562,85 @@
     </div>
   </section>
 
-  <!-- ============ 6. PRE-FOOTER FREE AUDIT CTA ============ -->
+  <!-- ============ 6. MINIMALIST AEO FAQ ACCORDION ============ -->
+  <section class="section-band faq-section" id="faq" aria-label="Frequently Asked Questions">
+    <div class="wrap faq-wrap">
+      <div class="faq-header reveal">
+        <span class="section-kicker">Direct Answers &middot; AEO</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Clear answers on how G1Scale aligns creative production, Shopify SEO &amp; SXO, paid ads, and Zoho CRM systems.</p>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item is-open reveal" style="--delay: 0ms">
+          <button type="button" class="faq-trigger" aria-expanded="true">
+            <span>What services does G1Scale offer?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-panel">
+            <p>G1Scale is a digital growth and creative partner based in Surat, serving D2C and B2B brands across India. We deliver conversion-focused e-commerce banners, AI product visuals, short-form Reels, full-stack search optimization (SEO, AEO, GEO, AIO, SXO), Shopify PDP CRO, Meta and Google Ads, and B2B Zoho CRM workflow automation in one place.</p>
+          </div>
+        </article>
+
+        <article class="faq-item reveal" style="--delay: 40ms">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>What is the difference between SEO, AEO, GEO, AIO, and SXO?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-panel" hidden>
+            <p>SEO improves organic rankings across Google search. AEO formats direct answers and FAQPage schema for featured snippets and voice queries. GEO structures fact-first guides so AI engines cite your brand. AIO reinforces consistent entity schema across models, while SXO optimizes storefront UX, navigation, and checkout flows to convert high-intent visitors reliably.</p>
+          </div>
+        </article>
+
+        <article class="faq-item reveal" style="--delay: 80ms">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>How does G1Scale optimize Shopify product pages for both Google rankings and conversions?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-panel" hidden>
+            <p>We combine technical Shopify SEO with above-the-fold CRO engineering. We structure keyword-rich informational copy, refine compact desktop image galleries, elevate star ratings and Buy Now buttons, highlight add-on bundle value, streamline mobile headers, cart drawers, and Phone-plus-Email logins, and stabilize slow-network UI behavior so checkout flows and product accordions stay fast.</p>
+          </div>
+        </article>
+
+        <article class="faq-item reveal" style="--delay: 120ms">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>How does G1Scale handle product visuals and conversion-focused ad creatives?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-panel" hidden>
+            <p>G1Scale designs storefront hero banners, PDP infographics, add-on bundle visuals, AI fashion lookbooks, and short-form Reels engineered specifically to lift click-through rates and average order value. Every asset pairs value-inclusion messaging with mobile-first framing, delivering rapid creative testing variants for Meta ads and D2C launches without slow studio shoot delays.</p>
+          </div>
+        </article>
+
+        <article class="faq-item reveal" style="--delay: 160ms">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>How does B2B Zoho CRM automation replace Excel and WhatsApp?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-panel" hidden>
+            <p>We audit, deduplicate, and migrate scattered Excel sheets and WhatsApp inquiries into structured Zoho CRM pipelines with custom deal stages and team views. Automated phone validation prevents duplicates, role-based access protects sensitive data, and daily WhatsApp follow-up SOPs keep sales teams disciplined across thousands of active B2B leads.</p>
+          </div>
+        </article>
+
+        <article class="faq-item reveal" style="--delay: 200ms">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>How do I start a project with G1Scale?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-panel" hidden>
+            <p>Starting with G1Scale takes two minutes via our brief form or a direct WhatsApp message. Select your priority channels—such as Shopify SXO, ad creatives, paid ads, or Zoho CRM—and share your website link. We review your funnel and reply with a scoped audit and custom execution proposal.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. PRE-FOOTER FREE AUDIT CTA ============ -->
   <section class="audit-section" id="free-audit">
     <div class="wrap">
       <div class="audit-card reveal">
         <span class="pill-kicker">Free Brand Diagnostic</span>
-        <h2>Not sure where your brand stands?</h2>
+        <h2>Ready to scale your brand?</h2>
         <p>We'll review your creatives, Shopify SEO, or CRM workflow and tell you what's working — completely free. No pressure, no pitch. Just clarity.</p>
         <div class="audit-cta-wrap">
           <a href="/contact" class="btn-primary">Get my free audit</a>

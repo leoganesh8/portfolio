@@ -864,3 +864,31 @@ if (briefForm) {
     window.open(waUrl, "_blank", "noopener,noreferrer");
   });
 }
+
+// ===== Minimalist AEO FAQ Accordion =====
+const faqItems = document.querySelectorAll(".faq-item");
+if (faqItems.length) {
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector(".faq-trigger");
+    const panel = item.querySelector(".faq-panel");
+    if (!trigger || !panel) return;
+
+    trigger.addEventListener("click", () => {
+      const isOpen = trigger.getAttribute("aria-expanded") === "true";
+
+      faqItems.forEach((other) => {
+        if (other === item) return;
+        const otherTrigger = other.querySelector(".faq-trigger");
+        const otherPanel = other.querySelector(".faq-panel");
+        other.classList.remove("is-open");
+        if (otherTrigger) otherTrigger.setAttribute("aria-expanded", "false");
+        if (otherPanel) otherPanel.hidden = true;
+      });
+
+      const nextOpen = !isOpen;
+      item.classList.toggle("is-open", nextOpen);
+      trigger.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+      panel.hidden = !nextOpen;
+    });
+  });
+}
