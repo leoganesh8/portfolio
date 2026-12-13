@@ -211,6 +211,38 @@ button {
   color: var(--charcoal);
 }
 
+.brand-wordmark-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  background: transparent;
+  padding: 0;
+}
+
+.brand-wordmark-img {
+  height: 36px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.brand-wordmark-dark {
+  display: none;
+}
+
+[data-theme="dark"] .brand-wordmark-light {
+  display: none;
+}
+
+[data-theme="dark"] .brand-wordmark-dark {
+  display: block;
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -605,6 +637,9 @@ button {
   }
   .brand-wordmark {
     font-size: 1.24rem;
+  }
+  .brand-wordmark-img {
+    height: 30px;
   }
   .mobile-menu {
     padding: 16px 18px 24px;
@@ -3242,6 +3277,17 @@ button {
 
 .site-footer .brand-scale {
   color: #FFFFFF;
+}
+
+.site-footer .brand-wordmark-img {
+  height: 34px;
+  width: auto;
+}
+
+@media (max-width: 640px) {
+  .site-footer .brand-wordmark-img {
+    height: 30px;
+  }
 }
 
 .footer-summary {
