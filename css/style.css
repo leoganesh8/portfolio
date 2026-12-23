@@ -5990,3 +5990,103 @@ html.theme-ready .filter-tabs {
 [data-theme="dark"] .cap-card p {
   color: var(--text-dark-secondary);
 }
+
+/* ============================================
+   Homepage Editorial "Who We Are / What is G1Scale?" Entity Block
+   ============================================ */
+.who-section {
+  background-color: var(--white);
+  border-top: 1px solid rgba(26, 24, 27, 0.06);
+}
+
+.who-card {
+  background-color: var(--offwhite);
+  border: 1px solid rgba(26, 24, 27, 0.08);
+  border-radius: 22px;
+  padding: 40px 38px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.who-lead h2 {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  margin-top: 12px;
+  margin-bottom: 14px;
+}
+
+.who-lead p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--charcoal-muted);
+}
+
+.who-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.who-fact-item {
+  background-color: var(--white);
+  border: 1px solid rgba(26, 24, 27, 0.07);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.who-fact-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--maroon);
+}
+
+.who-fact-val {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .who-card {
+    grid-template-columns: 1fr;
+    padding: 30px 24px;
+    gap: 24px;
+  }
+}
+
+[data-theme="dark"] .who-section {
+  background-color: var(--bg-dark-canvas);
+  border-top-color: var(--border-dark-subtle);
+}
+
+[data-theme="dark"] .who-card {
+  background-color: var(--bg-dark-surface);
+  border-color: var(--border-dark-subtle);
+}
+
+[data-theme="dark"] .who-lead h2,
+[data-theme="dark"] .who-fact-val {
+  color: var(--text-dark-primary);
+}
+
+[data-theme="dark"] .who-lead p {
+  color: var(--text-dark-secondary);
+}
+
+[data-theme="dark"] .who-fact-item {
+  background-color: var(--bg-dark-canvas);
+  border-color: var(--border-dark-subtle);
+}
+
+[data-theme="dark"] .who-fact-label {
+  color: var(--accent-dark-rose);
+}

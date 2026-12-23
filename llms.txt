@@ -1,8 +1,8 @@
 # G1Scale
 
-> Digital Growth & Creative Agency for D2C and B2B brands — delivering conversion-focused design, AI creatives, short-form Reels, Full-Stack SEO & Search Growth (SEO · AEO · GEO · AIO · SXO) for any business website or online store, Meta & Google Ads, and B2B Zoho CRM workflow automation.
+> G1Scale is a digital growth and creative agency based in Surat, Gujarat, India, partnering with D2C and B2B brands pan-India. Founded by Ganesh Varma, G1Scale specializes in platform-agnostic SEO & SXO (AEO, GEO, AIO), E-Commerce growth and conversion optimization, B2B Zoho CRM automation, AI video production, and high-CTR graphic design.
 
-- **Brand:** G1Scale
+- **Brand:** G1Scale (alternate names: G1 Scale, G1Scale Agency)
 - **Founder:** Ganesh Varma
 - **Location:** Surat, Gujarat, India (Serving Pan-India)
 - **Website:** https://g1scale.com/
@@ -10,32 +10,14 @@
 
 ---
 
-## Modern Search & Conversion Architecture (SEO · AEO · GEO · AIO · SXO)
+## Core Services (Priority Order 1–6)
 
-Platform-agnostic search optimization applicable to any custom business website or online store — uniting organic visibility, AI engine citations, entity clarity, and conversion-focused storefront UX:
-
-1. **SEO — Discoverable:** Primary keyword ranking for homepages, landing pages & product pages, rich informational copy, clean header & blog crawl architecture, 301 redirects, and technical audits (backed by **350+ E-commerce Product Pages & SKUs optimized** and **170+ live blog URLs audited**).
-2. **AEO — Answered:** Concise **40–60 word** direct answers and valid `FAQPage` JSON-LD schema engineered for Google Featured Snippets, People Also Ask (PAA), and voice search.
-3. **GEO — Cited:** Fact-first headings, structured comparison tables, and **30+ E-E-A-T search-intent blogs** built to earn citations in ChatGPT, Perplexity, and Google Gemini.
-4. **AIO — Remembered:** Consistent entity-level brand messaging, `Organization` / `ProfessionalService` schema, and structured `hasOfferCatalog` metadata so AI models accurately represent G1Scale and client brands.
-5. **SXO — Converted (CRO & Storefront UX):** Above-the-fold page optimization (compact product image frames, elevated star ratings, Buy Now CTAs, desktop gallery scrollers), value-inclusion hero visuals & add-on bundle strategies, mobile header bars, frictionless Cart/Checkout flows, Phone + Email customer login UX, and slow-network UI resilience.
-
----
-
-## Core Services
-
-Every brand website, online store, and B2B sales team has distinct bottlenecks. Engagements are custom-scoped around brand stage and highest-impact priorities:
-
-1. **E-commerce & Ad Creatives:** Conversion-first storefront hero banners, desktop & mobile sale campaigns, hero product visuals highlighting included value-adds & add-on bundles to lift page conversions and AOV, ingredient infographics, and Instagram carousels.
-2. **AI Visuals & Video Ads:** Studio-grade AI fashion lookbooks, multi-angle catalog mockups, and dynamic AI video ads engineered for rapid creative testing.
-3. **Short-Form Video & Reels Editing:** Hook-first vertical storytelling, rhythmic CapCut pacing, behind-the-scenes craft reels, and UGC performance ad edits.
-4. **Full-Stack SEO & Search Growth (SEO · AEO · GEO · AIO · SXO):**
-   - **On-Page & Technical SEO:** Titles, metas, H1–H3 hierarchy, internal linking, descriptive alt text, and 350+ optimized product pages & SKUs across any website or store.
-   - **AEO, GEO & 30+ SEO Blogs with Custom Visuals:** 40–60 word direct answers, Google PAA FAQs, duplicate checks, custom 16:9 hero covers, educational infographics, and product visuals.
-   - **Site Audits & Schema:** GSC + GA4 inventory audits across 170+ URLs, cannibalization consolidation, 301 redirects, XML sitemaps, `FAQPage` & `Organization` JSON-LD schema.
-   - **CRO & Storefront UX (SXO):** Above-the-fold product & landing pages, mobile headers, Cart/Checkout optimization, Phone + Email login UX, and slow-network stability.
-5. **Meta & Google Ads Management:** Full-funnel acquisition setup, audience segmentation, conversion tracking hygiene, and weekly creative & bid optimization.
-6. **B2B Zoho CRM Automation:** Excel/WhatsApp lead data cleaning & migration, custom multi-stage sales pipelines, duplicate phone validation, role-based access control (RBAC), live team training, and daily WhatsApp SOPs.
+1. **SEO & SXO (Full-Stack Search Growth — SEO · AEO · GEO · AIO · SXO):** Platform-agnostic organic rankings for any custom business website or online store, 40–60 word direct answers & `FAQPage` schema (AEO), 30+ E-E-A-T AI-citable SEO blogs (GEO), entity schema & `llms.txt` alignment (AIO), and search-to-checkout UX optimization (SXO), backed by **350+ E-commerce Product Pages & SKUs** and **170+ blog URLs audited**.
+2. **E-Commerce Growth:** Online stores, Amazon & marketplace listings, above-the-fold PDP CRO (compact image frames, elevated star ratings, Buy Now CTAs, desktop gallery scrollers), value-inclusion bundles, mobile header bars, frictionless Cart/Checkout flows, Phone + Email login UX, and slow-network UI resilience.
+3. **CRM & Automation (B2B Zoho CRM):** Excel & WhatsApp lead data cleaning & migration, custom multi-stage sales pipelines, duplicate phone validation, role-based access control (RBAC), live team training, and daily WhatsApp SOPs across **2,000+ B2B records**.
+4. **AI Video Production & Visuals:** AI product video ads, AI fashion lookbooks, and studio-grade catalog visual suites engineered for rapid ad and launch testing without studio shoot delays.
+5. **Graphic Design:** Conversion-focused storefront hero banners, desktop & mobile sale campaigns, hero product visuals highlighting included value-adds & add-on bundles to lift conversions and AOV, product infographics, and Instagram carousels.
+6. **Meta & Google Ads:** Full-funnel campaign architecture, audience segmentation, conversion tracking hygiene, and weekly creative & bid optimization.
 
 ---
 
@@ -43,7 +25,7 @@ Every brand website, online store, and B2B sales team has distinct bottlenecks. 
 
 - **Vishal Traders (B2B Sales CRM & Pipeline Automation):** Standardized, deduplicated, and migrated **2,000+ scattered Excel & WhatsApp leads** (shops and vendors) into Zoho CRM; engineered a **13-stage lead lifecycle**, **5 team workflow views**, duplicate phone validation, and RBAC governance with live training and daily WhatsApp SOPs.
 - **CambioWoman (D2C Shopify SEO Audit & Content Growth):** Audited **170+ live Shopify blog URLs** using Google Search Console & GA4, mapped **43 high-priority fixes** in a 4-week sprint, consolidated keyword cannibalization via 301 redirects, wrote and shipped **30+ E-E-A-T SEO blogs with custom visuals**, and optimized **350+ Shopify SKUs**.
-- **Cambio Period Care & Fashion Creative Archive:** Delivered website hero banners, Cramp Relief Patch graphics, ingredient infographics, AI video ads, 20+ Reels edits, 11 e-commerce banners, 6 carousel sets, and 17 AI image collections.
+- **D2C Brands & Fashion Creative Archive:** Delivered website hero banners, Cramp Relief Patch graphics, ingredient infographics, 9 AI video ads & motion campaigns, 11 e-commerce banners, 6 carousel sets, and 17 AI image collections.
 
 ---
 
